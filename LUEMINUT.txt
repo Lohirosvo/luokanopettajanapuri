@@ -1,0 +1,45 @@
+Luokanopettajan apuri – VERKKOVERSIO PUHELIMEN KOTIVALIKKOON
+=====================================================
+
+Kansion tiedostot:
+  index.html              Luokanopettajan apuri, versio 1.0.0 (koko sovellus yhdessä tiedostossa)
+  apple-touch-icon.png    iPhonen kotivalikon kuvake (180 x 180)
+  icon-192.png            Androidin kuvake
+  icon-512.png            Androidin kuvake, iso
+  icon-maskable-512.png   Androidin pyöreä kuvake
+  manifest.webmanifest    sovelluksen nimi, värit ja kuvakkeet
+  sw.js                   tallentaa vain sovelluksen omat tiedostot, jotta
+                          sovellus aukeaa ilman verkkoa
+
+1. GITHUB PAGES
+   - Tee GitHubiin uusi julkinen varasto nimeltä "luokanopettajanapuri".
+   - Add file > Upload files: lataa kaikki yllä luetellut tiedostot
+     varaston juureen (ei alikansioon). Tätä ohjetta ei tarvitse ladata.
+   - Settings > Pages > Branch: main, kansio / (root) > Save.
+   - Osoite on https://lohirosvo.github.io/luokanopettajanapuri/
+     Julkaisu voi kestää muutaman minuutin.
+   - Varasto on julkinen: kuka tahansa osoitteen tietävä näkee sovelluksen.
+     Siinä ei ole henkilötietoja.
+
+2. IPHONE
+   - Avaa osoite Safarissa.
+   - Jaa-painike > Lisää Koti-valikkoon > Lisää.
+
+3. ANDROID
+   - Avaa osoite Chromessa.
+   - Kolmen pisteen valikko > Lisää aloitusnäytölle tai Asenna sovellus.
+
+4. KUN PÄIVITÄT SOVELLUSTA
+   - Korvaa index.html uudella versiolla.
+   - Nosta sw.js-tiedoston rivillä CACHE versionumeroa
+     (luokanopettajanapuri-v1.0.0 -> seuraava numero).
+   - Puhelin hakee uuden version, kun sovellus avataan verkon ollessa päällä.
+
+5. YKSITYISYYS
+   - Ei oppilastietoja, ei evästeitä, ei analytiikkaa.
+   - Tallennus vain, jos käyttäjä kytkee "Muista valintani" päälle; silloin
+     tallentuvat vain asetukset tälle laitteelle (localStorage-avain alkaa
+     "luokanopettajanapuri.v1.").
+   - Sama alkuperä lohirosvo.github.io jakaa välimuistin kaikkien sovellusten
+     kanssa. Tämän sovelluksen sw.js poistaa vain "luokanopettajanapuri-"-alkuiset
+     välimuistit, joten se ei koske Hoitajanapuria tai Perheenapuria.

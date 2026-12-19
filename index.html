@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2F5F99">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 1024 1024%22%3E%0A%3Cdefs%3E%3ClinearGradient id%3D%22b%22 x1%3D%220%22 y1%3D%220%22 x2%3D%221%22 y2%3D%221%22%3E%3Cstop offset%3D%220%22 stop-color%3D%22%233D76BA%22%2F%3E%3Cstop offset%3D%221%22 stop-color%3D%22%2322487A%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%3Crect width%3D%221024%22 height%3D%221024%22 rx%3D%22230%22 fill%3D%22url(%23b)%22%2F%3E%0A%3Ccircle cx%3D%22770%22 cy%3D%22236%22 r%3D%2256%22 fill%3D%22%23F2B84B%22%2F%3E%0A%3Cpath d%3D%22M512 535 C512 420 520 340 512 290%22 fill%3D%22none%22 stroke%3D%22%23FFFDF8%22 stroke-width%3D%2240%22 stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath d%3D%22M512 330 C430 300 380 230 420 180 C480 190 520 260 512 330Z%22 fill%3D%22%23E2EEE4%22%2F%3E%0A%3Cpath d%3D%22M512 360 C600 330 660 260 620 205 C550 210 505 290 512 360Z%22 fill%3D%22%23FFFDF8%22%2F%3E%0A%3Cpath d%3D%22M150 520 C280 470 420 480 512 540 C604 480 744 470 874 520 L874 810 C744 760 604 770 512 830 C420 770 280 760 150 810 Z%22 fill%3D%22%23FFFDF8%22%2F%3E%0A%3Cpath d%3D%22M512 540 L512 830%22 stroke%3D%22%23C9D6E8%22 stroke-width%3D%2218%22%2F%3E%0A%3Cpath d%3D%22M220 600 C300 580 380 585 450 615 M220 670 C300 650 380 655 450 685 M574 615 C644 585 724 580 804 600 M574 685 C644 655 724 650 804 670%22 fill%3D%22none%22 stroke%3D%22%239DB3D1%22 stroke-width%3D%2218%22 stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luokka-apuri">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Luokanopettajan arjen apuri luokille 1–6: ideapankki, luokan työkalut, välitunnin sää, tilannekortit sekä työrauha ja laki. Toimii ilman verkkoa, ei käsittele oppilastietoja.">
+<title>Luokanopettajan apuri</title>
+<style>
+:root{
+  --bg:#F6F2EA; --card:#FFFDF8; --ink:#23211D; --muted:#5F584F; --line:#E2D9C9;
+  --green:#2E6B45; --green-d:#22533A; --green-soft:#E2EEE4;
+  --accent:#B0502C; --accent-d:#8E3B1F; --accent-soft:#F6E3D8; --sun:#F2B84B;
+  --yellow:#8A6A0C; --yellow-bg:#F9EDC6; --red:#A2302A; --red-bg:#F7DDD9;
+  --blue:#2F5F99; --blue-bg:#E1EAF5; --plum:#86407F; --plum-bg:#F1E2EF;
+  --top:#2F5F99; --top-d:#244B7A; --top-soft:#E1EAF5;
+  --r:18px; --shadow:0 1px 2px rgba(35,33,29,.06),0 4px 14px rgba(35,33,29,.05);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5}
+h1,h2,h3,h4{font-family:var(--round);line-height:1.2;margin:0 0 .4em;color:var(--ink)}
+h2{font-size:1.5rem}
+h3{font-size:1.12rem}
+h4{font-size:1rem;margin-top:.8em}
+p{margin:0 0 .7em}
+a{color:var(--green-d)}
+ul,ol{margin:.2em 0 .7em;padding-left:1.25em}
+li{margin:.2em 0}
+button,select,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+header.top{background:var(--top);color:#F6F8FC;padding:14px 0 12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{flex:none;border-radius:12px}
+.brand h1{color:#fff;font-size:1.45rem;margin:0}
+.brand .sub{font-size:.9rem;opacity:.95}
+.promise{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.promise span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px;font-size:.82rem;white-space:nowrap}
+
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:.95rem;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid #7FB08E;outline-offset:2px}
+
+main{padding:18px 0 80px}
+section.view{display:none}
+section.view.active{display:block}
+.lead{color:var(--muted);max-width:66ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.stack>*+*{margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.spread{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600;min-height:44px;text-decoration:none;color:inherit}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.primary:hover{background:var(--green-d)}
+.btn.top{background:var(--top);border-color:var(--top);color:#fff}
+.btn.ghost{background:transparent}
+.btn.small{min-height:36px;padding:6px 10px;font-size:.9rem;border-radius:10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+label.f{display:block;font-size:.88rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+select,input[type=text],input[type=number],input[type=time],input[type=search],textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--top)}
+.fields{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(min-width:760px){.fields.f3{grid-template-columns:repeat(3,1fr)}.fields.f4{grid-template-columns:repeat(4,1fr)}}
+.switch{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}
+.switch input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--green)}
+
+.chip{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:600;white-space:nowrap;background:var(--top-soft);color:var(--top-d)}
+.chip.g{background:var(--green-soft);color:var(--green-d)}
+.chip.y{background:var(--yellow-bg);color:var(--yellow)}
+.chip.r{background:var(--red-bg);color:var(--red)}
+.chip.a{background:var(--accent-soft);color:var(--accent-d)}
+.chip.p{background:var(--plum-bg);color:var(--plum)}
+.chip.b{background:var(--blue-bg);color:var(--blue)}
+.chip.n{background:#EDE8DF;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;color:var(--muted)}
+.src{font-size:.8rem;color:var(--muted);margin-top:8px}
+.tip{background:var(--green-soft);border-radius:12px;padding:8px 12px;font-size:.92rem;margin-top:8px}
+.tip b{color:var(--green-d)}
+.tip.y{background:var(--yellow-bg)} .tip.y b{color:var(--yellow)}
+.tip.r{background:var(--red-bg)} .tip.r b{color:var(--red)}
+.tip.t{background:var(--top-soft)} .tip.t b{color:var(--top-d)}
+.notice{border-left:6px solid var(--top)}
+
+/* Valinnat */
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:none;background:transparent;padding:8px 14px;cursor:pointer;font-weight:700;min-height:44px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--top-soft);color:var(--top-d)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:700;min-height:40px;font-size:.92rem}
+.pill[aria-pressed="true"]{border-color:var(--top);background:var(--top-soft);color:var(--top-d)}
+
+/* Pikanapit */
+.quick{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media(min-width:700px){.quick{grid-template-columns:repeat(3,1fr)}}
+.quick button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px;cursor:pointer;min-height:84px}
+.quick button b{display:block;font-family:var(--round);font-size:1.02rem;margin-bottom:2px}
+.quick button span{font-size:.85rem;color:var(--muted)}
+
+/* Listat ja kortit */
+.list{display:grid;gap:10px}
+@media(min-width:760px){.list.two{grid-template-columns:1fr 1fr}}
+.item{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:var(--shadow)}
+.item h3{margin:0 0 4px;font-size:1.05rem}
+.item p{margin:4px 0 0;font-size:.92rem;color:var(--muted)}
+.item:hover{border-color:#cfc3ae}
+.count{font-size:.9rem;color:var(--muted);margin:8px 0}
+details.sit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;box-shadow:var(--shadow)}
+details.sit+details.sit{margin-top:10px}
+details.sit summary{cursor:pointer;padding:12px 0;font-family:var(--round);font-weight:700;font-size:1.05rem;list-style:none;display:flex;gap:10px;align-items:center}
+details.sit summary::-webkit-details-marker{display:none}
+details.sit summary::before{content:"›";font-size:1.4rem;line-height:1;transition:transform .2s;color:var(--muted)}
+details.sit[open] summary::before{transform:rotate(90deg)}
+details.sit .body{padding:0 0 14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.95rem}
+.kv dt{font-weight:700;color:var(--muted)}
+.kv dd{margin:0}
+.say{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;font-family:var(--round)}
+.say::before{content:"“";color:var(--muted);margin-right:2px}
+.say::after{content:"”";color:var(--muted);margin-left:2px}
+table.t{width:100%;border-collapse:collapse;font-size:.92rem}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scrollx{overflow-x:auto}
+
+/* Haku */
+.haku{margin:6px 0 14px}
+.haku input[type=search]{border:2px solid var(--line);min-height:48px;font-size:1.05rem;-webkit-appearance:none;appearance:none}
+.hres{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.hit{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer}
+.hit b{display:block}
+.hit span{font-size:.85rem;color:var(--muted)}
+
+/* Dialogi */
+dialog.sheet{border:none;border-radius:20px;padding:0;max-width:min(720px,96vw);width:100%;max-height:92vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog.sheet::backdrop{background:rgba(25,22,18,.45)}
+.sheet-head{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;z-index:2}
+.sheet-head h2{font-size:1.25rem;margin:2px 0 0}
+.sheet-body{padding:14px 16px 20px;overflow:auto}
+.sheet-tools{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.sheet-body h3{margin-top:16px}
+
+/* Ajastin */
+.timer{display:grid;gap:10px;justify-items:center;text-align:center}
+.ringbox{position:relative;width:min(64vw,240px);height:min(64vw,240px)}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringbox .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringbox .time{font-family:var(--round);font-size:clamp(1.8rem,9vw,3rem);font-weight:700;font-variant-numeric:tabular-nums}
+.ringbox .lbl{font-size:.9rem;color:var(--muted);max-width:80%}
+.timer.done .time{color:var(--red)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+
+/* Luokkanäyttö */
+.disp{position:fixed;inset:0;z-index:100;background:#FBF7EF;color:var(--ink);display:none;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 20px max(12px,env(safe-area-inset-bottom))}
+.disp.on{display:flex}
+.disp.dark{background:#15171C;color:#F4F1EA}
+.disp .d-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-family:var(--round);font-weight:700;font-size:clamp(1rem,2.4vw,1.6rem);opacity:.85}
+.disp .d-main{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:2vh;padding:1vh 0}
+.disp .d-left{margin-top:auto;text-align:center}
+.disp .d-right{margin-bottom:auto;display:flex;flex-direction:column;align-items:center;gap:1.5vh}
+@media(min-width:900px) and (orientation:landscape){
+  .disp .d-main{flex-direction:row;align-items:stretch;gap:4vw}
+  .disp .d-left{flex:1.7;margin:auto 0;text-align:left}
+  .disp .d-right{flex:1;margin:auto 0}
+}
+.disp .d-now{font-family:var(--round);font-weight:800;font-size:clamp(2rem,6vw,5rem);line-height:1.12;overflow-wrap:anywhere}
+.disp .d-now.long{font-size:clamp(1.6rem,4.4vw,3.6rem)}
+.disp .d-now.xlong{font-size:clamp(1.3rem,3.3vw,2.7rem)}
+.disp .d-small{font-size:clamp(1rem,2.4vw,1.8rem);opacity:.85;margin-top:1vh}
+.disp .d-next{font-size:clamp(1rem,2.4vw,1.8rem);opacity:.7;margin-top:2vh}
+.disp .d-list{font-size:clamp(.9rem,1.7vw,1.25rem);text-align:left;margin:0;padding-left:1.4em;max-width:40ch;opacity:.9}
+.disp .d-list:empty{display:none}
+.disp .d-list li.cur{font-weight:800}
+.disp .d-list li.done{opacity:.45;text-decoration:line-through}
+.disp .d-timer .ringbox{width:min(34vh,62vw);height:min(34vh,62vw)}
+@media(min-width:900px) and (orientation:landscape){.disp .d-timer .ringbox{width:min(46vh,28vw);height:min(46vh,28vw)}}
+.disp .d-timer .time{font-size:clamp(2rem,6.5vh,4.6rem)}
+.disp .ringbox .lbl{display:none}
+.disp .d-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:10px}
+.disp .d-bar .btn{min-height:52px;font-size:1.05rem}
+.disp.dark .d-bar .btn{background:#262A31;border-color:#3A3F48;color:#F4F1EA}
+.disp.dark .d-bar .btn.primary{background:var(--green);border-color:var(--green)}
+.disp .d-prog{height:8px;background:rgba(127,127,127,.25);border-radius:999px;overflow:hidden;margin-top:8px}
+.disp .d-prog i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+
+/* Flow-kanava */
+.flowbox{display:grid;gap:12px}
+@media(min-width:700px){.flowbox{grid-template-columns:260px 1fr;align-items:center}}
+.flowbox svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.zone{font-family:var(--round);font-weight:800;font-size:1.2rem}
+
+/* Äänivalo */
+.lamp{width:min(60vw,220px);height:min(60vw,220px);border-radius:50%;margin:10px auto;background:#cfc8bb;box-shadow:inset 0 -10px 30px rgba(0,0,0,.15);transition:background .25s;display:flex;align-items:center;justify-content:center;font-family:var(--round);font-weight:800;color:#fff;font-size:1.3rem;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.lamp.g{background:#3E8E57}.lamp.y{background:#D9A21B}.lamp.r{background:#C0392B}
+.meter{height:14px;background:#EDE8DF;border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3E8E57,#D9A21B 70%,#C0392B)}
+
+/* Ryhmät ja arvonta */
+.groups{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.group{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.group b{display:block;font-family:var(--round);color:var(--top-d)}
+.group .nums{font-family:var(--round);font-size:1.4rem;font-weight:800;letter-spacing:.02em}
+.bignum{font-family:var(--round);font-weight:800;font-size:clamp(4rem,22vw,9rem);line-height:1;text-align:center;color:var(--top-d);font-variant-numeric:tabular-nums}
+
+/* Sää */
+.wx{display:grid;gap:8px}
+.wxrow{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.wxrow .h{font-family:var(--round);font-weight:800;font-size:1.1rem}
+.wxrow .d{font-size:.92rem}
+.wxrow .t{font-family:var(--round);font-weight:800;font-size:1.3rem;white-space:nowrap}
+
+/* Tulostus ja muut */
+#printArea{display:none}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:#fff;border-radius:16px;padding:12px 16px;max-width:min(92vw,520px);box-shadow:0 8px 30px rgba(0,0,0,.25);transition:transform .3s,visibility .3s;z-index:150;visibility:hidden}
+#toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+footer.foot{border-top:1px solid var(--line);padding:18px 0 40px;font-size:.85rem;color:var(--muted)}
+.srclist{padding-left:20px}
+.srclist li{margin:8px 0}
+.srclist .what{display:block;font-size:.88rem;color:var(--muted)}
+.hidden{display:none!important}
+.mt{margin-top:12px}
+.center{text-align:center}
+.muted{color:var(--muted)}
+.big{font-size:1.15rem}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  header.top,nav.tabs,.noprint,footer.foot,#toast,.disp{display:none!important}
+  body{background:#fff;font-size:11.5pt}
+  .card,details.sit,.item{box-shadow:none;border-color:#bbb}
+  section.view{display:none!important}
+  section.view.active{display:block!important}
+  body.printing-sheet main,body.printing-sheet dialog.sheet{display:none!important}
+  body.printing-sheet #printArea{display:block!important}
+  #printArea h1{font-size:18pt;margin:0 0 6px}
+  details.sit{break-inside:avoid}
+  details.sit:not([open]) .body{display:block}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="44" height="44" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D76BA"/><stop offset="1" stop-color="#22487A"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="230" fill="url(#b)"/>
+<circle cx="770" cy="236" r="56" fill="#F2B84B"/>
+<path d="M512 535 C512 420 520 340 512 290" fill="none" stroke="#FFFDF8" stroke-width="40" stroke-linecap="round"/>
+<path d="M512 330 C430 300 380 230 420 180 C480 190 520 260 512 330Z" fill="#E2EEE4"/>
+<path d="M512 360 C600 330 660 260 620 205 C550 210 505 290 512 360Z" fill="#FFFDF8"/>
+<path d="M150 520 C280 470 420 480 512 540 C604 480 744 470 874 520 L874 810 C744 760 604 770 512 830 C420 770 280 760 150 810 Z" fill="#FFFDF8"/>
+<path d="M512 540 L512 830" stroke="#C9D6E8" stroke-width="18"/>
+<path d="M220 600 C300 580 380 585 450 615 M220 670 C300 650 380 655 450 685 M574 615 C644 585 724 580 804 600 M574 685 C644 655 724 650 804 670" fill="none" stroke="#9DB3D1" stroke-width="18" stroke-linecap="round"/>
+</svg>
+      <div><h1>Luokanopettajan apuri</h1><div class="sub">Luokille 1–6 · luokanopettajan arjen apuri</div></div>
+    </div>
+    <div class="promise"><span>Ei oppilastietoja</span><span>Toimii ilman verkkoa</span><span>Ei evästeitä</span><span>Luokat 1–6</span></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Osiot"><div class="wrap" role="tablist"><button class="tab" role="tab" data-tab="tanaan">Tänään</button><button class="tab" role="tab" data-tab="ideat">Ideapankki</button><button class="tab" role="tab" data-tab="tyokalut">Luokan työkalut</button><button class="tab" role="tab" data-tab="valitunti">Välitunti ja sää</button><button class="tab" role="tab" data-tab="oppilas">Oppilaan puolella</button><button class="tab" role="tab" data-tab="tyorauha">Työrauha ja laki</button><button class="tab" role="tab" data-tab="flow">Oma flow</button><button class="tab" role="tab" data-tab="lahteet">Lähteet</button></div></nav>
+<main><div class="wrap">
+<section class="view" id="v-tanaan" aria-labelledby="h-tanaan">
+  <h2 id="h-tanaan" class="sr">Tänään</h2>
+  <div class="haku"><label class="f" for="hakuIn">Hae sovelluksesta</label><input id="hakuIn" type="search" placeholder="esim. murtoluku, riita, pakkanen, ryhmät" autocomplete="off"><ul class="hres" id="hakuOut"></ul><p class="src">Haku toimii vain tällä laitteella. Hakusanoja ei tallenneta eikä lähetetä.</p></div>
+  <div class="card stack">
+    <div class="spread"><h3 style="margin:0">Luokka-aste</h3><div class="pills"><button class="pill" data-grade="1-2">1–2</button><button class="pill" data-grade="3-4">3–4</button><button class="pill" data-grade="5-6">5–6</button></div></div>
+    <div class="tip t"><b>Päivän flow-vinkki:</b> <span id="flowTip"></span></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>Päivän idea</h3><div id="todayIdea"></div><p class="mt"><a href="#ideat" data-go="ideat">Kaikki ideat →</a></p></div>
+    <div class="card"><h3>Päivän taukojumppa</h3><p class="big" id="todayBreak"></p><button class="btn top" id="todayBreakGo">⛶ Näytä luokalle</button><p class="src">Liikkumisen suositus 7–17-vuotiaille: vähintään tunti reipasta ja rasittavaa liikkumista päivässä, ja pitkää paikallaanoloa tauotetaan (UKK-instituutti / OKM 2021).</p></div>
+  </div>
+  <h3 class="mt">Pikanapit</h3>
+  <div class="quick">
+    <button data-go="tyokalut" data-sel="#timerCard"><b>⏱ Ajastin</b><span>Rengasajastin ja luokkanäyttö</span></button>
+    <button data-go="tyokalut" data-sel="#groupsCard"><b>🎲 Ryhmät</b><span>Jako numeroilla, ei nimiä</span></button>
+    <button data-go="tyokalut" data-sel="#pickCard"><b>🔢 Arpakone</b><span>Kenen vuoro?</span></button>
+    <button data-go="valitunti"><b>🌦 Välitunnin sää</b><span>Vaatetus ja leikit</span></button>
+    <button data-go="oppilas"><b>🧭 Tilannekortit</b><span>Riita, kiusaaminen, itku</span></button>
+    <button data-go="tyorauha"><b>⚖️ Mitä saan tehdä?</b><span>Työrauha ja laki</span></button>
+  </div>
+  <div class="card mt" id="settingsCard">
+    <h3>Asetukset</h3>
+    <label class="switch"><input type="checkbox" id="remember"> Muista valintani tällä laitteella</label>
+    <p class="src">Oletuksena mitään ei tallenneta. Jos laitat tämän päälle, puhelimeen tallennetaan vain: luokka-aste, luokan koko (numero), paikkakunta, välituntien kellonajat, äänivalon herkkyys ja näyttöasetukset. Ei nimiä, ei oppilastietoja, ei sijaintia.</p>
+    <label class="switch mt"><input type="checkbox" id="soundOn"> Ajastimen merkkiääni</label>
+    <div class="row mt"><button class="btn small" id="forget">Poista tallennetut valinnat</button></div>
+  </div>
+</section>
+
+<section class="view" id="v-ideat" aria-labelledby="h-ideat">
+  <h2 id="h-ideat">Ideapankki</h2>
+  <p class="lead">Valmiita tunnin osia luokille 1–6. Jokaisessa on kulku minuutteineen, flow-säätö (kevennä tai kiristä) ja laaja-alaisen osaamisen alueet. Avaa idea ja vie vaiheet luokkanäytölle.</p>
+  <div class="card stack">
+    <div class="pills"><button class="pill" data-ig="1-2">1–2</button><button class="pill" data-ig="3-4">3–4</button><button class="pill" data-ig="5-6">5–6</button><button class="pill" data-ig="all">Kaikki</button></div>
+    <div class="fields f3"><div><label class="f" for="iAine">Aine</label><select id="iAine"></select></div><div><label class="f" for="iTag">Työtapa</label><select id="iTag"></select></div><div><label class="f" for="iKesto">Kesto enintään</label><select id="iKesto"><option value="0">Mikä tahansa</option><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option></select></div></div>
+  </div>
+  <p class="count" id="iCount"></p>
+  <div class="list two" id="iList"></div>
+</section>
+
+<section class="view" id="v-tyokalut" aria-labelledby="h-tyokalut">
+  <h2 id="h-tyokalut">Luokan työkalut</h2>
+  <div class="grid g2">
+    <div class="card" id="timerCard"><h3>⏱ Ajastin</h3><div id="timerBox"></div></div>
+    <div class="card"><h3>⛶ Luokkanäyttö</h3><p class="muted">Kirjoita tehtävä tai vaiheet (yksi rivi = yksi vaihe). Teksti näytetään isona tykillä tai näytöllä, eikä sitä tallenneta.</p><label class="f" for="freeTxt">Teksti</label><textarea id="freeTxt" placeholder="Lue sivu 34&#10;Tee tehtävät 1–4&#10;Tarkista parin kanssa"></textarea><div class="fields mt"><div><label class="f" for="freeMin">Minuuttia per vaihe (0 = ei ajastinta)</label><input id="freeMin" type="number" min="0" max="90" value="5" inputmode="numeric"></div><div style="align-self:end"><button class="btn top" id="freeGo">⛶ Avaa näyttö</button></div></div><p class="src">Näytössä: nuolinäppäimet vaihtavat vaihetta, välilyönti käynnistää ajan, Esc sulkee. Näyttö pysyy päällä, jos laite sallii.</p></div>
+  </div>
+  <div class="card mt" id="groupsCard"><h3>🎲 Ryhmänjako</h3><div id="groupsBox"></div></div>
+  <div class="grid g2 mt">
+    <div class="card" id="pickCard"><h3>🔢 Arpakone</h3><div id="pickBox"></div></div>
+    <div class="card" id="noiseCard"><h3>🚦 Äänivalo</h3><div id="noiseBox"></div></div>
+  </div>
+  <div class="card mt" id="breaksCard"><div class="spread"><h3 style="margin:0">🤸 Taukojumpat</h3><button class="btn top small" id="breakRandom">🎲 Arvo ja näytä</button></div><div class="list two mt" id="breaksList"></div></div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>🔔 Hiljaisuus- ja siirtymämerkit</h3><div id="signalList"></div><p class="src">Valitse yksi tai kaksi merkkiä ja käytä niitä aina samaan tarkoitukseen. Harjoittele merkki ensimmäisellä viikolla kuin taito.</p></div>
+    <div class="card"><h3>🔁 Rutiinit luokkanäytölle</h3><p class="muted">Vaiheet ja aika näkyvät isona – oppilaat näkevät itse, mitä seuraavaksi.</p><div class="row" id="routineList"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-valitunti" aria-labelledby="h-valitunti">
+  <h2 id="h-valitunti">Välitunti ja sää</h2>
+  <div class="card stack">
+    <div class="fields" style="grid-template-columns:1fr auto"><div><label class="f" for="wxTown">Paikkakunta</label><select id="wxTown"></select></div><div style="align-self:end"><button class="btn" id="wxReload">↻ Päivitä</button></div></div>
+    <div class="fields f3" id="wxBreaks"></div>
+    <div class="row"><button class="btn small" id="wxAdd">+ Välitunti</button><button class="btn small" id="wxDel">− Välitunti</button></div>
+  </div>
+  <div class="card mt"><h3><span id="wxDay"></span> välitunneilla</h3><div id="wxOut"></div>
+    <details class="sit mt" id="wxManual"><summary>Valitse sää käsin (ilman verkkoa)</summary><div class="body"><div class="fields f3"><div><label class="f" for="wxT">Lämpötila °C</label><input id="wxT" type="number" value="0" inputmode="numeric"></div><div><label class="f" for="wxW">Tuuli m/s</label><input id="wxW" type="number" value="3" min="0" inputmode="numeric"></div><div><label class="f" for="wxS">Sade</label><select id="wxS"><option value="ei">Ei sadetta</option><option value="kylla">Sataa</option></select></div></div><button class="btn mt" id="wxManGo">Näytä ohjeet</button></div></details>
+  </div>
+  <div class="card mt"><h3>Välituntileikit nyt</h3><p class="muted" id="recessNote"></p><div class="list two" id="recessList"></div></div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>Sisävälitunti</h3><div id="indoorList"></div></div>
+    <div class="card"><h3>Välituntivalvojan muistilista</h3><div id="recessCheck"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-oppilas" aria-labelledby="h-oppilas">
+  <h2 id="h-oppilas">Oppilaan puolella</h2>
+  <p class="lead">Tilannekortit arjen hankaliin hetkiin: mitä tehdä heti, mitä sanoa, mitä välttää ja mitä sen jälkeen. Kortit eivät korvaa koulun omia ohjeita.</p>
+  <div id="sitList"></div>
+  <div class="grid g2 mt">
+    <div class="card" id="tukiCard"><h3>🧩 Oppimisen tuki 1.8.2025 alkaen</h3><div id="tukiBox"></div><p class="src">Lähteet: Opetushallitus, Selkeästi oppimisen tuesta perusopetuksessa (2025); OKM, Sivistyksen suunta -kolumni 12.11.2025.</p></div>
+    <div class="card"><h3>🌱 Ikätaso lyhyesti</h3><div id="devBox"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-tyorauha" aria-labelledby="h-tyorauha">
+  <h2 id="h-tyorauha">Työrauha ja laki</h2>
+  <p class="lead">Ensin ennaltaehkäisy ja suhde, sitten lievin riittävä keino. Alla perusopetuslain kasvatukselliset toimet, kurinpitokeinot ja turvaamistoimet: kuka päättää, kuinka pitkään ja mitä pitää kirjata.</p>
+  <div id="lawBox"></div>
+</section>
+
+<section class="view" id="v-flow" aria-labelledby="h-flow">
+  <h2 id="h-flow">Oma flow</h2>
+  <p class="lead">Flow on tila, jossa työ imaisee mukaansa: aika kuluu huomaamatta ja keskittyminen tuntuu helpolta. Se syntyy, kun haaste ja taito kohtaavat. Sama pätee oppilaisiin ja sinuun.</p>
+  <div class="card"><h3>Flow-kanava: säädä tehtävä</h3><div id="flowBox"></div></div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>Flow’n ehdot luokassa</h3><div id="flowCond"></div></div>
+    <div class="card"><h3>Opettajan oma flow</h3><ul><li>Yksi asia kerrallaan: tehtävästä toiseen hyppiminen syö keskittymistä.</li><li>Suunnitteluaika kalenteriin kuin oppitunti – ilmoitukset pois.</li><li>Valmista toistuvat asiat kerran: rutiinit ja ohjeet luokkanäytölle tästä sovelluksesta.</li><li>Palautuminen on osa työtä: välitunnilla edes minuutti ilman tehtäviä, ja päivän lopuksi yksi onnistuminen muistiin.</li><li>Kun työ tuntuu ylivoimaiselta, pilko se kuten oppilaan tehtävä: mikä on pienin seuraava askel?</li></ul><p class="src">Csikszentmihalyi, M. (1990). Flow: The Psychology of Optimal Experience.</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-lahteet" aria-labelledby="h-lahteet">
+  <h2 id="h-lahteet">Lähteet ja periaatteet</h2>
+  <div class="card"><h3>Periaatteet</h3><ul><li>Ei oppilastietoja: ryhmät ja arvonnat tehdään numeroilla. Kirjaukset kuuluvat koulun omaan järjestelmään.</li><li>Ei evästeitä eikä analytiikkaa. Tallennus vain, jos kytket “Muista valintani” päälle.</li><li>Verkkoyhteys vain sääennusteeseen (Ilmatieteen laitos), kun olet valinnut paikkakunnan. Pyynnössä on vain paikkakunnan koordinaatit.</li><li>Äänivalo käsittelee mikrofonin äänen vain tällä laitteella. Mitään ei tallenneta.</li><li>Lait ja ohjeet tarkistettu joulukuussa 2026. Koulun oma opetussuunnitelma ja järjestyssäännöt ratkaisevat.</li></ul></div>
+  <div class="card mt"><h3>Lähteet</h3><ol class="srclist">
+    <li>Opetushallitus: Perusopetuksen kasvatukselliset toimet, kurinpitokeinot ja turvaamistoimet – tukimateriaali (oph.fi, 2026).<span class="what">Työrauha ja laki: keinot, enimmäiskestot, päätösvalta, kirjaaminen.</span></li>
+    <li>Perusopetuslaki 628/1998 muutoksineen (finlex.fi), mm. 29 §, 35–36 i §.<span class="what">Laki, jonka varaan muistilista on koottu.</span></li>
+    <li>Opetushallitus 30.4.2025 ja 2025: Perusopetuslaki muuttuu – mobiililaitteet ja järjestyssäännöt (oph.fi).<span class="what">Puhelimet oppitunneilla 1.8.2025 alkaen.</span></li>
+    <li>Opetushallitus: Selkeästi oppimisen tuesta perusopetuksessa (2025); OKM: Oppimisen ja koulunkäynnin tuki uudistui (12.11.2025).<span class="what">Oppimisen tuki 1.8.2025.</span></li>
+    <li>Perusopetuksen opetussuunnitelman perusteet 2014 (Opetushallitus).<span class="what">Laaja-alaisen osaamisen alueet L1–L7.</span></li>
+    <li>Lastensuojelulaki 417/2007, 25 § (finlex.fi).<span class="what">Opetustoimen työntekijän ilmoitusvelvollisuus.</span></li>
+    <li>UKK-instituutti / OKM 2021: Liikkumissuositus 7–17-vuotiaille lapsille ja nuorille.<span class="what">Vähintään tunti päivässä.</span></li>
+    <li>Ilmatieteen laitos, avoin data (CC BY 4.0).<span class="what">Välituntien sääennuste.</span></li>
+    <li>Karhu, A. ym. (2018) ProKoulu – koko koulun myönteinen käyttäytymisen tuki; Kasvun tuki -aikakauslehti 1/2023, ProKoulu-arvio.<span class="what">Ennaltaehkäisy ja myönteinen palaute.</span></li>
+    <li>KiVa Koulu (Turun yliopisto) sekä Kasvun tuki 1/2021 -teemanumero kiusaamisen vastaisesta työstä.<span class="what">Kiusaamiseen puuttuminen.</span></li>
+    <li>Roorda, D. ym. (2011). Review of Educational Research 81(4) – opettaja–oppilassuhteen yhteys sitoutumiseen ja suoriutumiseen.<span class="what">Suhteen merkitys työrauhalle.</span></li>
+    <li>Okonofua, J., Paunesku, D. & Walton, G. (2016). PNAS 113(19) – empaattinen kurinpito.<span class="what">Ymmärtävä ote vähensi erottamisia.</span></li>
+    <li>Csikszentmihalyi, M. (1990) Flow; Massimini, F. & Carli, M. (1988) kahdeksan kanavan malli.<span class="what">Flow-kanava ja flow’n ehdot.</span></li>
+  </ol></div>
+</section>
+
+</div></main>
+<footer class="foot"><div class="wrap">Luokanopettajan apuri 1.0 · Lohirosvo · Sisältö tarkistettu 12/2026. Ei korvaa koulun omaa opetussuunnitelmaa, järjestyssääntöjä eikä rehtorin ohjeita.</div></footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="shTitle">
+  <div class="sheet-head"><div><div class="meta" id="shChips"></div><h2 id="shTitle"></h2></div><button class="btn small" id="shClose" aria-label="Sulje">✕</button></div>
+  <div class="sheet-body"><div class="sheet-tools" id="shTools"></div><div id="shBody"></div></div>
+</dialog>
+
+<div class="disp" id="disp" role="dialog" aria-label="Luokkanäyttö">
+  <div class="d-top"><span id="dTitle"></span><span><span id="dCount"></span> &nbsp; <span id="dClock"></span></span></div>
+  <div class="d-prog" id="dProg"><i></i></div>
+  <div class="d-main" id="dMain">
+    <div class="d-left"><div class="d-now" id="dNow"></div><div class="d-small" id="dSmall"></div><div class="d-next" id="dNextTxt"></div></div>
+    <div class="d-right"><div class="d-timer" id="dTimerBox"><div id="dTimer"></div></div><ol class="d-list" id="dList"></ol></div>
+  </div>
+  <div class="d-bar"><button class="btn" id="dPrev">◀ Edellinen</button><button class="btn primary" id="dNext">Seuraava ▶</button><button class="btn" id="dPlay">▶ Aika</button><button class="btn" id="dPlus">+1 min</button><button class="btn" id="dTheme">◐ Teema</button><button class="btn" id="dExit">✕ Sulje</button></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea"></div>
+
+<script>
+(function(){
+/* ===== Yhteinen sisältö: työrauha ja laki, oppimisen tuki, flow ===== */
+const LAW_STEPS = [
+  {lvl:'Ennaltaehkäisy', name:'Selkeät odotukset ja rutiinit', who:'Opettaja', max:'–', basis:'Ei lakitoimi', body:[
+    'Sovi 3–5 luokan pelisääntöä myönteisessä muodossa (“kuuntelemme, kun toinen puhuu”) ja harjoittele ne kuin taito.',
+    'Rutiinit tunnin alkuun, siirtymiin ja loppuun. Ohje näkyviin ennen kuin työ alkaa.',
+    'Huomaa toivottu käytös ääneen ja täsmällisesti selvästi useammin kuin korjaat ei-toivottua.',
+    'Lähestyminen, katse ja nimi neutraalisti ennen sanallista huomautusta.'
+  ], src:'ProKoulu / koko koulun myönteinen käyttäytymisen tuki (Karhu ym. 2018; Kasvun tuki -arvio 2023)'},
+  {lvl:'Ohjaus heti', name:'Yksityinen uudelleenohjaus', who:'Opettaja', max:'–', basis:'Ei lakitoimi', body:[
+    'Lyhyt ja rauhallinen: mitä pitää tehdä nyt, ei mitä teki väärin.',
+    'Mieluummin oppilaan vieressä hiljaa kuin koko luokan kuullen. Julkinen nolaaminen kärjistää.',
+    'Anna kaksi hyväksyttävää vaihtoehtoa ja hetki aikaa valita.'
+  ]},
+  {lvl:'Kasvatuksellinen', name:'Kasvatuskeskustelu', who:'Opettaja tai rehtori', max:'Yhteensä enintään 2 h, kerralla tai osissa, koulupäivän aikana tai sen jälkeen', basis:'Perusopetuslaki 35 a §', body:[
+    'Ensisijainen tapa puuttua epäasialliseen käyttäytymiseen.',
+    'Yksilöi teko yhdessä oppilaan kanssa, selvitä tarvittaessa syyt ja seuraukset ja sovi, miten tilanne korjataan.',
+    'Kirjaa ja ilmoita huoltajalle. Huoltaja voi osallistua, jos tilanne sitä vaatii.'
+  ]},
+  {lvl:'Kasvatuksellinen', name:'Siivousvelvoite', who:'Opettaja tai rehtori', max:'Enintään 2 h', basis:'Perusopetuslaki 35 § 4 mom.', body:[
+    'Vain kun tekijä on varmasti tiedossa: oppilas puhdistaa tai järjestää koulun tilan tai omaisuuden, jonka hän on tahallaan tai huolimattomuuttaan sotkenut.',
+    'Valvottu, ei vaarallinen eikä liian raskas iälle. Ei saa johtaa opetuksesta pois jäämiseen.',
+    'Jos tehdään työpäivän jälkeen, ilmoita huoltajalle.'
+  ]},
+  {lvl:'Kurinpitokeino', name:'Kotitehtävät työpäivän päätyttyä', who:'Opettaja tai rehtori', max:'Enintään 1 h kerrallaan, valvottuna', basis:'Perusopetuslaki 36 § 1 mom.; perusopetusasetus 18 §', body:[
+    'Oppilaalle, joka on laiminlyönyt kotitehtävänsä.',
+    'Ilmoita huoltajalle ja kirjaa.'
+  ]},
+  {lvl:'Kurinpitokeino', name:'Jälki-istunto', who:'Opettaja tai rehtori', max:'Enintään 2 h', basis:'Perusopetuslaki 36 § 2–3 mom., 36 a §', body:[
+    'Oppilaalle, joka häiritsee opetusta, rikkoo järjestystä tai menettelee vilpillisesti.',
+    'Ennen määräämistä: yksilöi teko, kuule oppilasta ja hanki muu tarvittava selvitys.',
+    'Tehtävien on tuettava kasvua ja oltava oikeassa suhteessa tekoon. Ei työrangaistusta, eikä se saa viedä opetuksesta.',
+    'Kirjaa ja ilmoita huoltajalle.'
+  ]},
+  {lvl:'Turvaamistoimi', name:'Määrääminen poistumaan tunnilta', who:'Opettaja tai rehtori', max:'Jäljellä oleva oppitunti tai tilaisuus', basis:'Perusopetuslaki 36 b §', body:[
+    'Häiritsevä oppilas voidaan määrätä poistumaan luokasta loppuajaksi.',
+    'Oppilasta ei jätetä ilman valvontaa. Kirjaa ja järjestä tarvittava opiskeluhuolto.'
+  ]},
+  {lvl:'Turvaamistoimi', name:'Luokasta tai tilasta poistaminen', who:'Opettaja ja rehtori, yhdessä tai erikseen', max:'–', basis:'Perusopetuslaki 36 b §', body:[
+    'Jos oppilas ei noudata poistumismääräystä. Vastarinnan vuoksi saa käyttää vain välttämättömiä voimakeinoja, ei voimankäyttövälineitä.',
+    'Voimakeinoja käyttänyt antaa kirjallisen selvityksen. Liiallinen voimankäyttö voi olla rangaistavaa.'
+  ]},
+  {lvl:'Turvaamistoimi', name:'Esineen tai aineen haltuunotto', who:'Opettaja tai rehtori', max:'Työpäivän aikana', basis:'Perusopetuslaki 36 d §, 36 f §, 36 g §', body:[
+    'Kielletyt esineet ja aineet (esim. alkoholi, tupakka- ja nikotiinituotteet, vapet, huumeet, teräaseet) sekä esineet, joilla häiritään opetusta, kuten puhelin vastoin sääntöjä.',
+    'Häiritsevä esine palautetaan tunnin päätyttyä tai viimeistään työpäivän lopussa. Kielletyt esineet luovutetaan huoltajalle tai poliisille.',
+    'Kirjaa ja ilmoita huoltajalle mahdollisimman pian.'
+  ]},
+  {lvl:'Turvaamistoimi', name:'Tavaroiden tarkastaminen', who:'Opettaja tai rehtori', max:'–', basis:'Perusopetuslaki 36 e §', body:[
+    'Vain jos kielletyn esineen hallussapito on ilmeistä eikä oppilas luovuta sitä. Kerro syy ennen tarkastusta.',
+    'Tarkastaja samaa sukupuolta, paikalla toinen täysi-ikäinen koulun työntekijä.',
+    'Tarkastusoikeus ei koske tupakka-, nikotiini- ja vapetuotteita.'
+  ]},
+  {lvl:'Turvaamistoimi', name:'Opetukseen osallistumisen epääminen', who:'Rehtori', max:'Jäljellä oleva työpäivä; tarvittaessa myös seuraava päivä paluun suunnitteluun', basis:'Perusopetuslaki 36 c §', body:[
+    'Kun väkivaltainen tai uhkaava käytös vaarantaa muiden turvallisuuden tai häiritsevä käytös tekee opetuksesta kohtuuttoman vaikeaa.',
+    'Oppilaalle mahdollisuus keskustella kuraattorin tai psykologin kanssa ja paluusuunnitelma. Kirjaus, valvonta.'
+  ]},
+  {lvl:'Kurinpitorangaistus', name:'Kirjallinen varoitus', who:'Opetuksen järjestäjän monijäseninen toimielin, tai rehtori jos järjestäjä niin päättää', max:'–', basis:'Perusopetuslaki 36 §, 36 a §, 36 h §', body:[
+    'Yksilöi teko, kuule oppilasta ja huoltajaa, hanki selvitys. Annetaan päätöksenä. Opiskeluhuolto järjestetään.'
+  ]},
+  {lvl:'Kurinpitorangaistus', name:'Määräaikainen erottaminen', who:'Opetuksen järjestäjän monijäseninen toimielin', max:'Enintään 3 kk', basis:'Perusopetuslaki 36 §, 36 a §, 36 h §', body:[
+    'Vakava rikkomus tai jatkuva epäasiallinen käytös jälki-istunnon tai kirjallisen varoituksen jälkeen.',
+    'Opetus järjestetään niin, ettei oppilas jää jälkeen; henkilökohtainen suunnitelma.'
+  ]}
+];
+const LAW_ALWAYS = [
+  'Ota huomioon teon laatu sekä oppilaan ikä ja kehitystaso.',
+  'Noudata opetuksen järjestäjän suunnitelmaa kasvatuskeskustelujen ja kurinpitokeinojen käytöstä – se on osa paikallista opetussuunnitelmaa.',
+  'Häirinnästä, kiusaamisesta, syrjinnästä ja väkivallasta ilmoitetaan sekä tekijäksi epäillyn että kohteen huoltajalle (perusopetuslaki 29 §).',
+  'Kirjaa toimet koulun järjestelmään (esim. Wilma) niin kuin oma koulu ohjeistaa – ei tähän sovellukseen.'
+];
+const PHONE_LAW = [
+  'Perusopetuslain muutos 1.8.2025: oppilas ei saa käyttää puhelinta tai muuta mobiililaitetta oppitunnilla.',
+  'Poikkeukset: oppiminen opettajan luvalla, terveydelliset syyt sekä oppimisen tuki tai apuväline.',
+  'Järjestyssäännöissä määrätään, missä laitteet säilytetään tunnin aikana ja miten niitä saa käyttää muuna kouluaikana (välitunnit, ruokailu, siirtymät).',
+  'Häiritsevän laitteen saa ottaa haltuun (36 d §); se palautetaan tunnin jälkeen tai viimeistään työpäivän päättyessä.'
+];
+const LAW_CASES = [
+  {id:'hairio', t:'Häiritsee tuntia (puhuu, ääntelee, keskeyttää)', steps:[1, 2, 6, 5], note:'Aloita aina lievimmästä. Jälki-istunto on mahdollinen, jos häiritseminen jatkuu ohjauksesta huolimatta.'},
+  {id:'puhelin', t:'Puhelin käytössä tunnilla vastoin sääntöjä', steps:[1, 8, 2], note:'Muistuta ensin järjestyssäännöstä. Haltuunotto kirjataan ja siitä ilmoitetaan huoltajalle; laite palautetaan viimeistään päivän päätteeksi.', phone:true},
+  {id:'koti', t:'Kotitehtävät jäävät toistuvasti tekemättä', steps:[1, 2, 4], note:'Selvitä ensin syy: tuen tarve, kotitilanne, tehtävän vaikeus. Tukiopetus voi olla oikea keino.'},
+  {id:'vilppi', t:'Lunttaus tai muu vilppi', steps:[2, 5], note:'Arvioinnin seuraukset määräytyvät paikallisen opetussuunnitelman mukaan. Jälki-istunto on mahdollinen vilpistä.'},
+  {id:'sotku', t:'Sotkee tai töhrii tahallaan', steps:[2, 3], note:'Siivousvelvoite vain, kun tekijä on varmasti tiedossa. Vahingonkorvauksesta säädetään vahingonkorvauslaissa.'},
+  {id:'kiusaa', t:'Kiusaa, häiritsee tai lyö', steps:[2, 6, 10], note:'Turvaa ensin kohde. Ilmoita molempien huoltajille. Kiusaamisen selvittely koulun mallin mukaan (esim. KiVa-tiimi). Tarvittaessa rehtori ja opiskeluhuolto.'},
+  {id:'esine', t:'Kielletty esine tai aine (veitsi, vape, nuuska, alkoholi)', steps:[8, 9], note:'Turvallisuus ensin. Huumeet, ampuma-aseet, räjähteet ym. luovutetaan poliisille välittömästi.'},
+  {id:'uhka', t:'Uhkaava tai väkivaltainen käytös', steps:[6, 7, 10], note:'Hälytä apua ja rehtori heti. Välitön vaara: 112. Epääminen on rehtorin päätös.'}
+];
+const TUKI_2025 = [
+  'Oppimisen tuki uudistui 1.8.2025: tuen tasoja (yleinen, tehostettu, erityinen) ei enää käytetä.',
+  'Ensisijaista on ryhmäkohtainen tuki omassa opetusryhmässä: eriyttäminen, oppimisympäristön muokkaaminen, yleinen tukiopetus, opetuskielen tukiopetus ja erityisopettajan opetus muun opetuksen yhteydessä – ilman erillisiä hallinnollisia päätöksiä.',
+  'Jos ryhmässä annettava tuki ei riitä, oppilaalla on oikeus oppilaskohtaisiin tukitoimiin, kuten säännölliseen erityisopettajan opetukseen pienryhmässä tai erityisluokanopettajan opetukseen erityisluokassa.',
+  'Uudistus lisää opettajan vastuuta suunnitella opetus ryhmän tarpeiden mukaan sekä seurata oppimisen edistymistä ja hyvinvointia.'
+];
+const FLOW_CONDITIONS = [
+  ['Selkeä tavoite', 'Oppilas tietää, mitä tehdään ja milloin työ on valmis. Kirjoita tavoite yhdellä lauseella näkyviin.'],
+  ['Välitön palaute', 'Tehtävä kertoo itse, onnistuiko (tarkistuspiste, mallivastaus, toimiva lopputulos).'],
+  ['Haaste ja taito tasapainossa', 'Vähän nykyistä taitoa vaativampi. Liian helppo tylsistyttää, liian vaikea ahdistaa.'],
+  ['Keskeytyksetön aika', 'Ohjeet ja välineet valmiiksi, puhelimet säilytyksessä, ei turhia keskeytyksiä kesken työjakson.'],
+  ['Hallinnan tunne', 'Valinnanvaraa: vaikeustaso, järjestys tai tapa näyttää osaaminen.']
+];
+
+function chipsFor(arr){ return arr.map(c => '<span class="chip ' + (c[1] || '') + '">' + esc(c[0]) + '</span>').join(' '); }
+function ul(arr){ return '<ul>' + arr.map(x => '<li>' + x + '</li>').join('') + '</ul>'; }
+function renderLaw(el, extraIntro){
+  const step = (s, i) => '<details class="sit" id="law-' + i + '"><summary><span class="chip ' + ({'Ennaltaehkäisy':'g', 'Ohjaus heti':'g', 'Kasvatuksellinen':'b', 'Kurinpitokeino':'y', 'Turvaamistoimi':'a', 'Kurinpitorangaistus':'r'}[s.lvl] || 'n') + '">' + esc(s.lvl) + '</span> ' + esc(s.name) + '</summary><div class="body">'
+    + '<dl class="kv"><dt>Kuka</dt><dd>' + esc(s.who) + '</dd><dt>Enintään</dt><dd>' + esc(s.max) + '</dd><dt>Peruste</dt><dd>' + esc(s.basis) + '</dd></dl>'
+    + ul(s.body.map(esc)) + (s.src ? '<p class="src">Tausta: ' + esc(s.src) + '</p>' : '') + '</div></details>';
+  el.innerHTML = (extraIntro || '')
+    + '<div class="card stack"><h3>Mitä saan tehdä? Valitse tilanne</h3><select id="lawCase"><option value="">Valitse…</option>' + LAW_CASES.map(c => '<option value="' + c.id + '">' + esc(c.t) + '</option>').join('') + '</select><div id="lawOut"></div></div>'
+    + '<h3 class="mt">Portaat lievimmästä ankarimpaan</h3><div>' + LAW_STEPS.map(step).join('') + '</div>'
+    + '<div class="card mt"><h3>Aina</h3>' + ul(LAW_ALWAYS.map(esc)) + '<h3>Puhelimet (1.8.2025 alkaen)</h3>' + ul(PHONE_LAW.map(esc))
+    + '<p class="src">Lähteet: Opetushallitus, Perusopetuksen kasvatukselliset toimet, kurinpitokeinot ja turvaamistoimet (tukimateriaali, 2026); perusopetuslaki 628/1998 muutoksineen; OPH 30.4.2025 ja 2025 tiedotteet mobiililaitteista. Tämä on muistilista, ei oikeudellinen neuvo – koulun oma suunnitelma ja rehtori ratkaisevat.</p></div>';
+  $('#lawCase', el).onchange = () => {
+    const c = LAW_CASES.find(x => x.id === $('#lawCase', el).value), out = $('#lawOut', el);
+    if(!c){ out.innerHTML = ''; return; }
+    out.innerHTML = '<ol>' + c.steps.map(i => '<li><a href="#law-' + i + '" data-lawi="' + i + '">' + esc(LAW_STEPS[i].name) + '</a> <span class="muted">– ' + esc(LAW_STEPS[i].basis) + '</span></li>').join('') + '</ol><div class="tip y"><b>Huom.</b> ' + esc(c.note) + '</div>'
+      + (c.phone ? '<div class="tip t"><b>Laki:</b> ' + esc(PHONE_LAW[0]) + ' ' + esc(PHONE_LAW[1]) + '</div>' : '');
+  };
+  el.addEventListener('click', e => { const a = e.target.closest('[data-lawi]'); if(!a) return; e.preventDefault(); const d = $('#law-' + a.dataset.lawi, el); d.open = true; d.scrollIntoView({behavior:'smooth', block:'start'}); });
+}
+function renderSituations(el, cards){
+  el.innerHTML = cards.map(c => '<details class="sit" id="sit-' + c.id + '"><summary>' + (c.e ? '<span aria-hidden="true">' + c.e + '</span> ' : '') + esc(c.t) + '</summary><div class="body">'
+    + (c.now ? '<h4>Tee heti</h4>' + ul(c.now.map(esc)) : '')
+    + (c.say ? '<h4>Sano näin</h4>' + c.say.map(s => '<div class="say">' + esc(s) + '</div>').join('') : '')
+    + (c.avoid ? '<h4>Vältä</h4>' + ul(c.avoid.map(esc)) : '')
+    + (c.after ? '<h4>Sen jälkeen</h4>' + ul(c.after.map(esc)) : '')
+    + (c.law ? '<div class="tip t"><b>Laki ja ohjeet:</b> ' + esc(c.law) + '</div>' : '')
+    + (c.src ? '<p class="src">Tausta: ' + esc(c.src) + '</p>' : '') + '</div></details>').join('');
+}
+function flowConditionsHtml(){ return '<dl class="kv">' + FLOW_CONDITIONS.map(f => '<dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd>').join('') + '</dl>'; }
+
+/* ===== Luokanopettajan apuri 1–6: sisältö ===== */
+const AINEET = {AI:'Äidinkieli ja kirjallisuus', MA:'Matematiikka', YO:'Ympäristöoppi', EN:'Englanti (A1)', HY:'Historia ja yhteiskuntaoppi', KT:'Uskonto / elämänkatsomustieto', MU:'Musiikki', KU:'Kuvataide', KS:'Käsityö', LI:'Liikunta', MO:'Monialainen'};
+const LAAJA = {L1:'Ajattelu ja oppimaan oppiminen', L2:'Kulttuurinen osaaminen, vuorovaikutus ja ilmaisu', L3:'Itsestä huolehtiminen ja arjen taidot', L4:'Monilukutaito', L5:'Tieto- ja viestintäteknologinen osaaminen', L6:'Työelämätaidot ja yrittäjyys', L7:'Osallistuminen, vaikuttaminen ja kestävä tulevaisuus'};
+const TAGS = {liike:'Liikkuva', ulko:'Ulkona', hiljainen:'Hiljainen', pari:'Pari', ryhma:'Ryhmä', koko:'Koko luokka'};
+
+/* k = kulku: [teksti, minuutit] */
+const IDEAS = [
+ {id:'I01', n:'Sanasalapoliisit', a:'AI', g:[1,2], m:20, tags:['pari','liike'], tv:'Paperi ja kynä pareille', L:['L1','L4'],
+  k:[['Sano äänne ja näytä kirjain taululla. Kaikki toistavat äänteen.',3],['Parit etsivät luokasta kolme esinettä, joiden nimi alkaa äänteellä.',7],['Piirrä tai kirjoita löydöt. Tavuta sanat ääneen.',6],['Kierros: jokainen pari esittelee yhden löydön.',4]],
+  lo:'Anna kuvakortit valmiiksi ja etsitään yhdestä korista.', hi:'Etsi esine, jonka nimessä äänne on lopussa tai keskellä, tai jossa on kolme tavua.', v:'Toimii myös pihalla: luontoesineet.'},
+ {id:'I02', n:'Tavujuna', a:'AI', g:[1,2], m:15, tags:['liike','koko'], tv:'Sanakortit', L:['L2','L4'],
+  k:[['Taputa sanan tavut yhdessä: lu-mi-uk-ko.',3],['Jokainen saa sanakortin ja taputtaa sen tavut.',4],['Muodostetaan juna: yksitavuiset veturiksi, kaksitavuiset vaunuiksi jne.',5],['Juna ajaa luokan ympäri ja jokainen sanoo sanansa tavuittain.',3]],
+  lo:'Kuva sanakortissa, opettaja sanoo sanan.', hi:'Oppilas kirjoittaa sanansa tavuviivoin ja keksii pidemmän yhdyssanan.', v:''},
+ {id:'I03', n:'Tarinanoppa', a:'AI', g:[2,4], m:40, tags:['ryhma'], tv:'Kolme pinoa kortteja: henkilö, paikka, ongelma (tai kuvanopat)', L:['L2','L4'],
+  k:[['Nosta jokaisesta pinosta kortti ja keksi yhdessä tarinan alku mallina.',5],['Ryhmät nostavat omat korttinsa ja kertovat tarinan suullisesti alku–keskikohta–loppu.',10],['Jokainen kirjoittaa tai piirtää oman versionsa.',18],['Kaksi ryhmää kertoo tarinansa luokalle.',7]],
+  lo:'Valmis tarinarunko: “Olipa kerran… Eräänä päivänä… Lopulta…”.', hi:'Lisää käänne ja repliikkejä lainausmerkein; vaihda kertojaa kesken tarinan.', v:''},
+ {id:'I04', n:'Lukuteatteri', a:'AI', g:[3,6], m:45, tags:['ryhma'], tv:'Lyhyt näytelmäteksti tai tarina roolitettuna, 4–5 roolia', L:['L2','L4'],
+  k:[['Lue teksti ääneen mallina ja puhu, miltä hahmo kuulostaa.',6],['Ryhmät jakavat roolit ja lukevat omat osuutensa kolme kertaa harjoitellen.',20],['Esitys ilman lavasteita: vain ääni ja ilme.',14],['Palaute: yksi asia, joka toi hahmon esiin.',5]],
+  lo:'Lyhyemmät repliikit heikommille lukijoille, toistuva kertojan rooli.', hi:'Oppilaat muokkaavat tekstistä oman version ja lisäävät kohtauksen.', v:'Toistettu, tarkoituksenmukainen ääneenluku kehittää lukemisen sujuvuutta.'},
+ {id:'I05', n:'Virkkeen venytys', a:'AI', g:[2,4], m:20, tags:['pari'], tv:'Taulu', L:['L4'],
+  k:[['Kirjoita perusvirke: “Koira juoksi.”',2],['Parit lisäävät vuorotellen: kuka? missä? milloin? miten? miksi?',10],['Luetaan pisimmät ja selkeimmät virkkeet. Missä menee liian pitkän raja?',5],['Jokainen kirjoittaa yhden oman venytetyn virkkeen.',3]],
+  lo:'Valmiit kysymyskortit, joista valitaan kaksi.', hi:'Jaa liian pitkä virke kahdeksi ja käytä sidesanaa (koska, vaikka, kun).', v:''},
+ {id:'I06', n:'Uutisankkuri 60 sekuntia', a:'AI', g:[5,6], m:45, tags:['ryhma'], tv:'Paperi, ajastin', L:['L4','L5','L7'],
+  k:[['Katsotaan tai luetaan lyhyt lasten uutinen ja puretaan: mitä, kuka, missä, milloin, miksi?',8],['Ryhmät valitsevat koulun tai lähiseudun aiheen ja kirjoittavat 60 sekunnin uutisen.',20],['Lähetykset: ankkuri ja toimittaja, ajastin näkyvissä.',12],['Mikä teki uutisesta luotettavan?',5]],
+  lo:'Valmis uutispohja viidellä kysymyksellä.', hi:'Lisää haastattelu ja erottele mielipide ja tieto.', v:'Ajastin luokkanäytölle: 60 s tekee tiivistämisestä pelin.'},
+ {id:'I07', n:'Sanaluokkajumppa', a:'AI', g:[3,5], m:10, tags:['liike','koko'], tv:'Sanalista', L:['L4'],
+  k:[['Sovi liikkeet: substantiivi = kyykky, verbi = hyppy, adjektiivi = kädet ylös.',2],['Lue sanoja, oppilaat tekevät liikkeen.',6],['Oppilas lukee seuraavat sanat ja muut liikkuvat.',2]],
+  lo:'Vain kaksi sanaluokkaa kerrallaan.', hi:'Lisää pronominit ja numeraalit, tai lue kokonainen virke.', v:''},
+ {id:'I08', n:'Kirjavinkki minuutissa', a:'AI', g:[3,6], m:30, tags:['koko'], tv:'Oppilaiden omat kirjat', L:['L2','L4'],
+  k:[['Mallinna vinkkaus: kansi, yksi jännittävä kohta, kenelle suosittelet.',4],['Oppilaat valmistelevat 1 min vinkin.',8],['Vinkit kierroksena, ajastin 1 min.',15],['Kirjoita lukulistaan yksi kirja, jonka haluat lukea.',3]],
+  lo:'Vinkkaa parille, ei koko luokalle.', hi:'Vertaa kahta kirjaa tai kerro, mikä keino loi jännitystä.', v:''},
+ {id:'I09', n:'Kymppiparit', a:'MA', g:[1,2], m:15, tags:['liike','koko'], tv:'Numerokortit 0–10', L:['L1'],
+  k:[['Jokainen saa numerokortin.',1],['Liiku ja etsi pari, jonka kanssa summa on 10. Istukaa alas.',6],['Parit sanovat laskunsa ääneen: 3 + 7 = 10.',4],['Vaihdetaan kortit ja uusi kierros.',4]],
+  lo:'Kymppiparit 5:een asti tai helmitaulu apuna.', hi:'Summa 20 tai kolmen kortin ryhmä.', v:''},
+ {id:'I10', n:'Lukusuora pihalla', a:'MA', g:[1,3], m:30, tags:['ulko','liike'], tv:'Katuliidut', L:['L1','L3'],
+  k:[['Piirretään lukusuora 0–20 (tai −10…+10) asfalttiin.',6],['Opettaja sanoo laskun, oppilas hyppää: 7 + 5.',12],['Parit keksivät laskuja toisilleen.',8],['Luokassa: piirrä yksi hyppysi vihkoon.',4]],
+  lo:'Lukualue 0–10.', hi:'Negatiiviset luvut, kertolasku hyppyinä tai puolikkaat.', v:''},
+ {id:'I11', n:'Kauppaleikki', a:'MA', g:[1,3], m:45, tags:['ryhma'], tv:'Leikkirahat, hintalaput, tuotteet', L:['L3','L6'],
+  k:[['Hinnoitellaan tuotteet yhdessä.',8],['Myyjät ja ostajat: osta kaksi tuotetta ja laske hinta.',15],['Vaihtoraha: maksa isommalla setelillä.',12],['Vaihdetaan roolit. Lopuksi: mikä oli vaikeinta?',10]],
+  lo:'Hinnat tasalukuina ja vain kolikoita.', hi:'Budjetti 10 €, alennus tai vertailuhinta.', v:''},
+ {id:'I12', n:'Kertotaulubingo', a:'MA', g:[2,4], m:20, tags:['koko','hiljainen'], tv:'Bingoruudukot', L:['L1'],
+  k:[['Oppilaat täyttävät 3×3-ruudukon valitun kertotaulun tuloilla.',4],['Sano lasku, oppilaat laskevat ja merkitsevät tuloksen.',12],['Tarkistus ja voittajalla seuraava kierros laskun sanojana.',4]],
+  lo:'Kertotaulut 2, 5 ja 10.', hi:'Sekataulut ja jakolaskut.', v:''},
+ {id:'I13', n:'Murtolukupizzat', a:'MA', g:[3,5], m:45, tags:['pari'], tv:'Paperilautaset tai paperiympyrät, sakset, kynät', L:['L1','L4'],
+  k:[['Taita ja leikkaa pizza puolikkaiksi, neljäsosiksi ja kahdeksasosiksi.',12],['Tilauspeli: “1/2 juusto ja 1/4 ananas – kuinka paljon jää?”',15],['Vertaile: kumpi on enemmän, 3/8 vai 1/2?',10],['Piirrä oma tilauksesi ja kirjoita murtoluvut.',8]],
+  lo:'Vain puolikkaat ja neljäsosat.', hi:'Laventaminen: 2/4 = 1/2, ja murtolukujen yhteenlasku.', v:''},
+ {id:'I14', n:'Arvioi ja mittaa -rata', a:'MA', g:[3,6], m:45, tags:['ryhma','liike'], tv:'Mittanauhat, vaa’at, sekuntikello', L:['L1','L3'],
+  k:[['Kerro, miksi arviointi ennen mittausta kannattaa.',4],['Asemat: pulpetin pituus, hyppy, kirjan massa, 10 askeleen aika. Ensin arvio, sitten mittaus.',28],['Kuka arvioi lähimmäs? Lasketaan erotus.',8],['Mihin arviointia tarvitaan arjessa?',5]],
+  lo:'Yksi yksikkö (cm) ja kaksi asemaa.', hi:'Muunnokset (cm–m–km) ja prosentuaalinen virhe.', v:''},
+ {id:'I15', n:'Koordinaattiaarre', a:'MA', g:[4,6], m:30, tags:['pari'], tv:'Ruutupaperi', L:['L1'],
+  k:[['Piirrä koordinaatisto ja näytä pisteen merkintä (x, y).',6],['Pari piilottaa kolme aarretta ruudukkoonsa, toinen arvaa koordinaateilla.',15],['Yhdistä pisteet kuvaksi: opettajan pistelista.',9]],
+  lo:'Vain positiivinen neljännes ja 0–5.', hi:'Kaikki neljännekset ja negatiiviset koordinaatit.', v:''},
+ {id:'I16', n:'Montako tapaa?', a:'MA', g:[2,6], m:25, tags:['pari','ryhma'], tv:'Taulu', L:['L1'],
+  k:[['Anna avoin tehtävä: “Tee luku 24 mahdollisimman monella tavalla.”',3],['Parit etsivät ratkaisuja: ensin itse 3 min, sitten yhdessä.',12],['Kootaan tauluun ja ryhmitellään: mitkä tavat ovat samaa sukua?',10]],
+  lo:'Luku 10 ja vain yhteen- ja vähennyslasku.', hi:'Käytä vähintään kolmea eri laskutoimitusta ja sulkeita.', v:'Avoin tehtävä on helppo flow-säätää: jokainen löytää tasonsa.'},
+ {id:'I17', n:'Vuodenaikatutkijat', a:'YO', g:[1,2], m:45, tags:['ulko','pari'], tv:'Tutkijakortti, kynä, suurennuslasit', L:['L1','L7'],
+  k:[['Mitä tiedämme nyt menossa olevasta vuodenajasta?',5],['Pihalla: etsi kolme merkkiä vuodenajasta (lehti, lumi, lintu, valo).',20],['Piirrä tai valokuvaa löydöt.',10],['Vertaillaan: mikä muuttuu ensi kuussa?',10]],
+  lo:'Valmis kuvalista, josta ruksataan.', hi:'Mittaa lämpötila ja varjon pituus ja vertaa viikon päästä.', v:''},
+ {id:'I18', n:'Kelluuko vai uppoaako?', a:'YO', g:[1,3], m:30, tags:['ryhma'], tv:'Vesiastia, pieniä esineitä, ennustetaulukko', L:['L1'],
+  k:[['Ennusta jokaisesta esineestä: kelluu vai uppoaa?',5],['Testaa ja merkitse tulos.',15],['Mikä yhdistää kelluvia? Materiaali, muoto, koko?',7],['Voiko uppoavasta saada kelluvan (folio, muovailuvaha)?',3]],
+  lo:'Viisi esinettä ja kuvataulukko.', hi:'Muotoile muovailuvahasta vene, joka kantaa eniten kolikoita.', v:''},
+ {id:'I19', n:'Ötökkäsafari', a:'YO', g:[2,4], m:45, tags:['ulko','ryhma'], tv:'Purkit, suurennuslasit, määrityskortit', L:['L1','L7'], s:['kevät','syksy'],
+  k:[['Sovi pelisäännöt: eläimet palautetaan, kiviä käännetään varovasti takaisin.',5],['Etsikää eläimiä eri paikoista: kivi, puu, nurmi.',20],['Määritä ryhmä: hyönteinen, hämähäkki, muu.',12],['Kenen koti oli kivien alla? Miksi?',8]],
+  lo:'Kuvakortit ja kolme ryhmää.', hi:'Laske jalat ja ruumiinosat, tee yksinkertainen määritysavain.', v:''},
+ {id:'I20', n:'Viikon sääasema', a:'YO', g:[3,4], m:15, tags:['ulko','ryhma'], tv:'Lämpömittari, havaintotaulukko', L:['L1','L4'],
+  k:[['Joka päivä sama aika: lämpötila, pilvisyys, tuuli, sade.',5],['Merkitse taulukkoon.',5],['Viikon lopuksi pylväsdiagrammi ja vertailu ennusteeseen.',5]],
+  lo:'Säämerkit kuvina.', hi:'Laske viikon keskilämpötila ja vertaa Ilmatieteen laitoksen havaintoon.', v:'Tämän sovelluksen Välitunti ja sää -osio näyttää ennusteen vertailuun.'},
+ {id:'I21', n:'Luokan kartta', a:'YO', g:[3,4], m:45, tags:['pari'], tv:'Ruutupaperi', L:['L4'],
+  k:[['Mitä kartta on? Ylhäältä päin katsottu pienennös.',5],['Piirrä luokka ylhäältä: pulpetit, ovi, ikkunat.',20],['Lisää merkkiselitys ja ilmansuunnat.',10],['Piilota “aarre” ja ohjeista pari kartan avulla.',10]],
+  lo:'Valmis pohja, johon lisätään esineet.', hi:'Mittakaava: 1 ruutu = 50 cm.', v:''},
+ {id:'I22', n:'Ravintoverkko narulla', a:'YO', g:[4,6], m:30, tags:['koko','liike'], tv:'Lankakerä, nimikortit (aurinko, kasvi, eläimet)', L:['L1','L7'],
+  k:[['Jokainen saa lajin kortin.',3],['Lanka kulkee syöjältä syötävälle: kuka syö kenet?',12],['Poista yksi laji (vedä lankaa): ketä muutos koskee?',10],['Mitä ihminen voi tehdä verkon puolesta?',5]],
+  lo:'Ravintoketju viidellä lajilla.', hi:'Pohdi lajin häviämisen vaikutuksia kahden askeleen päähän.', v:''},
+ {id:'I23', n:'Sähköpiiri', a:'YO', g:[5,6], m:45, tags:['pari'], tv:'Paristot, johdot, lamput, eri materiaaleja', L:['L1','L6'],
+  k:[['Turvallisuus: vain paristot, ei pistorasioita.',3],['Rakenna piiri, jossa lamppu syttyy.',12],['Testaa materiaalit: johde vai eriste?',15],['Piirrä piirikaavio merkeillä.',15]],
+  lo:'Mallikuva valmiina.', hi:'Sarjaan ja rinnan kytketyt lamput – kumpi palaa kirkkaammin?', v:''},
+ {id:'I24', n:'Hyvinvoinnin ympyrä', a:'YO', g:[3,6], m:30, tags:['hiljainen','pari'], tv:'Ympyräpohja: uni, liikunta, ruoka, kaverit, ruutuaika', L:['L3'],
+  k:[['Mikä pitää kehon ja mielen hyvänä? Kerätään sanoja.',6],['Jokainen arvioi itselleen: mikä sektori on vahva, mikä kaipaa huolenpitoa? (ei jaeta, jos ei halua)',10],['Pari keksii yhden pienen teon viikolle.',10],['Suositus: 7–17-vuotiaille vähintään tunti liikkumista päivässä.',4]],
+  lo:'Kolme sektoria: uni, ruoka, liikkuminen.', hi:'Tee viikon pieni kokeilu ja raportoi.', v:'Henkilökohtaista: älä pyydä esittelemään omaa ympyrää.'},
+ {id:'I25', n:'Turvallinen koulumatka', a:'YO', g:[1,2], m:30, tags:['ulko','koko'], tv:'Heijastimet, liikennemerkkikuvat', L:['L3'],
+  k:[['Tunnista tärkeimmät merkit: suojatie, pyörätie.',8],['Kävely koulun lähellä: pysähdy, katso, kuuntele.',15],['Heijastintesti: missä heijastin näkyy parhaiten?',7]],
+  lo:'Yksi reitti ja kolme merkkiä.', hi:'Piirrä oma koulumatka ja merkitse vaaranpaikat.', v:'Pimeään vuodenaikaan heijastin näkyy autoilijalle selvästi kauempaa.'},
+ {id:'I26', n:'Opettaja käskee (English)', a:'EN', g:[1,4], m:10, tags:['liike','koko'], tv:'–', L:['L2'],
+  k:[['“Simon says touch your nose.” Tee vain, jos lauseessa on “Simon says”.',6],['Oppilas toimii Simonina.',4]],
+  lo:'Ruumiinosat ja kolme verbiä.', hi:'Prepositiot: put your hand under the chair.', v:''},
+ {id:'I27', n:'Arvaa kuka (English)', a:'EN', g:[3,6], m:20, tags:['pari'], tv:'Kuvakortit henkilöistä', L:['L2'],
+  k:[['Kertaa adjektiivit: tall, short, curly hair, glasses.',5],['Pari valitsee kortin, toinen kysyy kyllä/ei-kysymyksiä: “Does she have…?”',12],['Kuka arvasi vähimmillä kysymyksillä?',3]],
+  lo:'Sanalista näkyvissä.', hi:'Vain “Is…/Does…” -kysymykset kokonaisin lausein.', v:''},
+ {id:'I28', n:'Kauppa englanniksi', a:'EN', g:[4,6], m:30, tags:['pari'], tv:'Hintalaput, tuotekuvat', L:['L2','L6'],
+  k:[['Fraasit: Can I have…? How much is it? Here you are.',6],['Rooliasiointi pareittain.',15],['Pari esittää dialogin.',9]],
+  lo:'Dialogi valmiina täydennettäväksi.', hi:'Lisää ongelma: tuote loppu, väärä koko.', v:''},
+ {id:'I29', n:'Aikajana narulle', a:'HY', g:[4,6], m:45, tags:['ryhma'], tv:'Narua, pyykkipojat, tapahtumakortit', L:['L1','L2'],
+  k:[['Aikajana luokan poikki: oma elämä, sitten vanhemmat ja isovanhemmat.',8],['Ryhmät järjestävät tapahtumakortit oikeaan järjestykseen.',15],['Perustele järjestys: mistä tiesit?',12],['Mikä muuttui eniten?',10]],
+  lo:'Kuvakortit ja viisi tapahtumaa.', hi:'Vuosisadat ja ennen ajanlaskun alkua -merkinnät.', v:''},
+ {id:'I30', n:'Esineen tarina', a:'HY', g:[4,6], m:45, tags:['ryhma'], tv:'Vanha esine tai kuva esineestä', L:['L1','L4'],
+  k:[['Mikä esine on? Kuka sitä käytti ja milloin?',8],['Ryhmät: mitä esine kertoo ajastaan? Mitä se ei kerro?',15],['Erottele: tieto, päätelmä ja arvaus.',12],['Kuinka voisit tarkistaa arvauksen?',10]],
+  lo:'Kolme apukysymystä.', hi:'Vertaa kahta lähdettä samasta asiasta.', v:'Lähdekriittinen ajattelu alkaa siitä, että erotetaan tieto ja arvaus.'},
+ {id:'I31', n:'Luokan äänestys', a:'HY', g:[4,6], m:45, tags:['koko'], tv:'Äänestyslaput', L:['L7'],
+  k:[['Valitse oikea päätös: luokkaretken kohde tai välituntileikki.',5],['Ehdokkaat esittelevät vaihtoehdot 1 min.',12],['Salainen äänestys ja ääntenlasku.',15],['Miten vähemmistön toive huomioidaan?',13]],
+  lo:'Kaksi vaihtoehtoa.', hi:'Vertaa enemmistövaalia ja pisteäänestystä.', v:''},
+ {id:'I32', n:'Eettinen pähkinä', a:'KT', g:[3,6], m:30, tags:['ryhma'], tv:'Lyhyt dilemmatarina', L:['L2','L7'],
+  k:[['Lue tarina: kaveri pyytää kopioimaan läksyt.',4],['Ryhmät: mitä vaihtoehtoja on? Mitä seuraa kustakin?',12],['Arvojanat: seiso sen mukaan, mitä mieltä olet, ja perustele.',10],['Mikä on reilua?',4]],
+  lo:'Kaksi vaihtoehtoa valmiina.', hi:'Tarkastele tilannetta eri osapuolten näkökulmista.', v:''},
+ {id:'I33', n:'Rytmiketju', a:'MU', g:[1,4], m:15, tags:['koko','liike'], tv:'–', L:['L2'],
+  k:[['Taputa 4 iskun rytmi, luokka toistaa.',4],['Oppilas keksii rytmin, seuraava toistaa ja lisää omansa.',8],['Kehosoittimet: taputus, napsautus, tömistys.',3]],
+  lo:'Kaksi iskua.', hi:'Tahtilaji 3/4 ja tauot.', v:''},
+ {id:'I34', n:'Äänimaisema', a:'MU', g:[2,6], m:30, tags:['ryhma'], tv:'Rytmisoittimet tai luokan esineet', L:['L2'],
+  k:[['Kuunnellaan hiljaa 1 min: mitä ääniä kuuluu?',4],['Ryhmä valitsee paikan (metsä, kaupunki, myrsky) ja rakentaa äänillä maiseman.',16],['Esitys silmät kiinni kuunnellen.',10]],
+  lo:'Opettaja johtaa, oppilaat vastaavat yhdestä äänestä.', hi:'Lisää dynamiikka: hiljaa–voimistuen–hiipuen.', v:''},
+ {id:'I35', n:'Sokkopiirros', a:'KU', g:[3,6], m:20, tags:['pari','hiljainen'], tv:'Paperi, lyijykynä', L:['L2'],
+  k:[['Katso esinettä tai parin kasvoja ja piirrä katsomatta paperiin.',8],['Toinen kierros: saa vilkaista kolme kertaa.',8],['Mitä huomasit katsomisesta?',4]],
+  lo:'Yksinkertainen esine kuten lusikka tai kenkä.', hi:'Varjot ja valo hiilellä.', v:'Ei piirretä “hyvää kuvaa” – harjoitellaan katsomista.'},
+ {id:'I36', n:'Värisekoitus kolmella', a:'KU', g:[1,3], m:45, tags:['pari'], tv:'Pääväriliitut tai -vesivärit', L:['L2'],
+  k:[['Päävärit: punainen, keltainen, sininen.',5],['Sekoita kaksi: mitä syntyy?',15],['Maalaa sateenkaari vain pääväreistä.',20],['Esittely: kenellä on paras vihreä?',5]],
+  lo:'Kaksi sekoitusta.', hi:'Vaaleat ja tummat sävyt sekä vastavärit.', v:''},
+ {id:'I37', n:'Mainoksen purku', a:'KU', g:[5,6], m:45, tags:['ryhma'], tv:'Mainoskuvia', L:['L4','L7'],
+  k:[['Mitä mainos myy? Kenelle?',8],['Etsi keinot: värit, ihmiset, sanat, sommittelu.',15],['Tee oma mainos ”tylsälle” tuotteelle (kumi, sukat).',17],['Mikä keino toimi parhaiten?',5]],
+  lo:'Kolme keinoa listana.', hi:'Tunnista piilomainonta somessa ja vaikuttajamarkkinoinnissa.', v:''},
+ {id:'I38', n:'Paperisilta', a:'KS', g:[3,6], m:45, tags:['ryhma'], tv:'A4-papereita, teippiä, kolikoita', L:['L1','L6'],
+  k:[['Tehtävä: 20 cm jänteen yli silta, joka kantaa eniten kolikoita.',4],['Suunnittele – rakenna – testaa – paranna.',30],['Kilpailu ja havainnot: mikä muoto kesti?',8],['Missä sama idea näkyy oikeissa rakenteissa?',3]],
+  lo:'Saa käyttää enemmän teippiä ja mallikuvaa.', hi:'Rajoitettu materiaali: 2 paperia ja 30 cm teippiä.', v:'Suunnittelu–testaus–parantelu-kierros pitää ryhmän flow’ssa.'},
+ {id:'I39', n:'Sormivirkkaus', a:'KS', g:[1,3], m:30, tags:['hiljainen'], tv:'Paksua lankaa', L:['L3'],
+  k:[['Näytä silmukka ja ensimmäiset silmukat hitaasti.',6],['Jokainen virkkaa ketjua.',18],['Mitä ketjusta voi tehdä? (rannekoru, kirjanmerkki)',6]],
+  lo:'Paksumpi lanka ja pari auttaa.', hi:'Kaksi väriä vuorotellen tai punos.', v:''},
+ {id:'I40', n:'Reilu hippa', a:'LI', g:[1,6], m:20, tags:['liike','ulko','koko'], tv:'Liivit', L:['L3','L7'],
+  k:[['Sovi selvät rajat ja vapautuskeino.',3],['Kierros 1: perushippa, kiinniottajat vaihtuvat 2 min välein.',6],['Kierros 2: oppilaat keksivät uuden säännön.',8],['Mikä teki leikistä reilun?',3]],
+  lo:'Pienempi alue ja enemmän vapauttajia.', hi:'Joukkuehippa ja taktiikkatauko.', v:''},
+ {id:'I41', n:'Taitorata', a:'LI', g:[1,6], m:45, tags:['liike','ryhma'], tv:'Kartiot, pallot, renkaat, penkit', L:['L3'],
+  k:[['Asemat: tasapaino, heitto, hyppy, kuljetus.',5],['Ryhmät kiertävät 4 min per asema.',30],['Valitse oma vaikeustaso jokaisella asemalla.',0],['Loppuvenyttely ja palaute.',10]],
+  lo:'Helpompi taso jokaisella asemalla merkitty vihreällä.', hi:'Punainen taso: heikompi käsi, vauhti tai silmät kiinni.', v:'Itse valittava taso on suoraa flow-säätöä.'},
+ {id:'I42', n:'Pihasuunnistus kuvarasteilla', a:'LI', g:[2,6], m:45, tags:['ulko','pari','liike'], tv:'Pihan kartta tai kuvat rastipaikoista, rastikortit', L:['L1','L3'],
+  k:[['Opettele kartan suuntaaminen: kartta samaan asentoon kuin maasto.',8],['Parit hakevat rastit kuvien avulla.',25],['Tarkistus ja reittien vertailu.',12]],
+  lo:'Rastit näköyhteyden päässä.', hi:'Kartta ilman kuvia ja aikalähtö.', v:''},
+ {id:'I43', n:'Onnistumisen seinä', a:'MO', g:[1,6], m:15, tags:['koko'], tv:'Lappuja, seinätila', L:['L1','L3'],
+  k:[['Sovi luokan yhteinen viikkotavoite (esim. siirtymät alle 2 minuutissa).',4],['Merkitse onnistumiset seinälle päivän aikana.',6],['Perjantaina: mikä auttoi?',5]],
+  lo:'Yksi tavoite ja kuvamerkki.', hi:'Oppilaat valitsevat tavoitteen ja mittarin.', v:''},
+ {id:'I44', n:'Poistumislippu 3-2-1', a:'MO', g:[3,6], m:5, tags:['hiljainen'], tv:'Lappuja', L:['L1'],
+  k:[['3 asiaa, jotka opin. 2 asiaa, jotka mietityttävät. 1 kysymys.',4],['Laput laatikkoon ovella.',1]],
+  lo:'Yksi asia, jonka opin, ja hymiö.', hi:'Kirjoita oma koekysymys tunnin aiheesta.', v:'Antaa sinulle välitöntä palautetta seuraavan tunnin suunnitteluun.'},
+ {id:'I45', n:'Kysymysten tehdas', a:'MO', g:[3,6], m:30, tags:['ryhma'], tv:'Kuva tai lyhyt teksti', L:['L1','L4'],
+  k:[['Näytä kuva. Kirjoittakaa niin monta kysymystä kuin ehditte, ei vastauksia.',8],['Luokitelkaa kysymykset: avoin vai suljettu.',8],['Valitkaa kolme parasta ja ottakaa yksi tutkittavaksi.',14]],
+  lo:'Kysymyssanat näkyvissä.', hi:'Muuta suljettu kysymys avoimeksi ja päinvastoin.', v:''}
+];
+
+const BREAKS = [
+ {n:'Peili', m:2, k:['Parit vastakkain. Toinen liikkuu hitaasti, toinen on peili.','Vaihto 1 minuutin kohdalla.']},
+ {n:'Ristiin koskettelu', m:1, k:['Oikea käsi vasempaan polveen, vasen käsi oikeaan polveen.','Nopeuta, sitten kyynärpää–polvi.']},
+ {n:'Kivi–paperi–sakset koko keholla', m:2, k:['Kivi = kyykky, paperi = tähti, sakset = haara-asento.','Pelaa parin kanssa, voittaja etsii uuden parin.']},
+ {n:'Seis-patsas', m:2, k:['Musiikki soi ja liikutaan paikallaan.','Musiikki seis: jähmety patsaaksi.']},
+ {n:'Hengitys 4–4', m:1, k:['Hengitä sisään neljällä laskulla.','Hengitä ulos neljällä laskulla. Toista viisi kertaa.']},
+ {n:'Kertotaulu hyppien', m:2, k:['Valittu kertotaulu: jokaisella tulolla hyppy.','Väärä vastaus = kyykky.']},
+ {n:'Tuolijumppa', m:2, k:['Nouse ja istu 10 kertaa.','Varpaille nousut 10 kertaa, olkapäiden pyöritys.']},
+ {n:'Nenä ja korva', m:1, k:['Oikea käsi nenään, vasen käsi oikeaan korvaan.','Taputus ja kädet vaihtavat paikkaa.']},
+ {n:'Näkymätön pallo', m:2, k:['Heitä kuvitteellinen pallo jollekulle ja kerro sen koko ja paino.','Kiinniottaja muuttaa palloa ja heittää eteenpäin.']},
+ {n:'Venytä ja ravista', m:1, k:['Kurota kohti kattoa, sitten varpaisiin.','Ravista kädet ja jalat 10 laskulla.']}
+];
+const SIGNALS = [
+ ['Käsi ylös', 'Kun opettaja nostaa käden, oppilaat nostavat omansa ja hiljenevät. Ei huutamista yli metelin.'],
+ ['Kaikukutsu', 'Opettaja: “Yks, kaks!” Luokka: “Kolme, neljä!” Toimii nuoremmille; vaihda sanat jakson teeman mukaan.'],
+ ['Taputusrytmi', 'Opettaja taputtaa rytmin, luokka toistaa. Kun kaikki toistavat, on hiljaista.'],
+ ['Lähtölaskenta', '5–4–3–2–1 rauhallisesti. Nollassa valmiina. Kehu ääneen niitä, jotka ehtivät.'],
+ ['Äänimerkki', 'Kilikello tai sama sävel kännykästä aina samaan tarkoitukseen: siirtymä alkaa.'],
+ ['Valot', 'Valojen himmennys tarkoittaa ”katse tänne”. Käytä harkiten – ei rangaistuksena.']
+];
+const ROUTINES = [
+ {n:'Aamun aloitus', steps:[{t:'Reppu naulakkoon, kirjat pulpettiin', min:2},{t:'Päivän ohjelma taululla – lue se', min:1},{t:'Aamutehtävä: tee hiljaa', min:5},{t:'Aamupiiri: kuulumiset yhdellä sanalla', min:4}]},
+ {n:'Välitunnille', steps:[{t:'Tavarat pulpettiin', min:1},{t:'Vessa ja käsienpesu', min:2},{t:'Ulkovaatteet – sama järjestys', min:3},{t:'Jonoon ovelle', min:1}]},
+ {n:'Ruokailuun', steps:[{t:'Kädet pestään', min:2},{t:'Jono ovelle hiljaa', min:1},{t:'Ruokala: ota kaikkea, syö rauhassa', min:20},{t:'Astiat palautukseen', min:2}]},
+ {n:'Tunnin lopetus', steps:[{t:'Kynät alas – mitä opimme tänään?', min:2},{t:'Poistumislippu', min:2},{t:'Pulpetti ja lattia siistiksi', min:1},{t:'Tuolit pöydän alle, jono ovelle', min:1}]}
+];
+
+const RECESS = [
+ {n:'Lumilinna yhdessä', s:['talvi'], w:'lumi', k:'Isot lumipallot pohjaksi, pienemmät päälle. Rakennetaan yhdessä – toisten linnoja ei kaadeta. Ei tunneleita eikä luolia, jotka voivat sortua.'},
+ {n:'Lumiveistokset', s:['talvi'], w:'lumi', k:'Teema jokaiselle välitunnille: eläin, robotti, hirviö. Valvoja valitsee ”päivän veistoksen”.'},
+ {n:'Hangessa jäljet', s:['talvi'], w:'lumi', k:'Yksi tekee jälkipolun, muut seuraavat tarkasti samoihin jälkiin. Kuka erottaa, montako kulkijaa meni?'},
+ {n:'Rosvo ja poliisi', s:['talvi','kevät','syksy'], w:'kaikki', k:'Kaksi joukkuetta, vankila ja vapauttaminen. Selvät rajat ja vaihtuvat roolit.'},
+ {n:'Kirkonrotta', s:['kevät','syksy','talvi'], w:'kaikki', k:'Piilosta muunnelma: etsijä pitää paikkansa, löydetyt pyrkivät kotipesään ennen etsijää.'},
+ {n:'Ruutuhyppely', s:['kevät','syksy'], w:'kuiva', k:'Liidulla ruudut 1–10. Kivi heitetään ruutuun ja se ohitetaan hypätessä.'},
+ {n:'Narunhyppy', s:['kevät','syksy'], w:'kuiva', k:'Pitkä naru, kaksi pyörittäjää. Lorut ja hyppijöiden määrän kasvatus.'},
+ {n:'Vesilammikkotutkimus', s:['kevät','syksy'], w:'märkä', k:'Kurahousut jalkaan: miksi toinen lätäkkö on syvempi? Kuka keksii, miten veden saa kulkemaan uraa pitkin?'},
+ {n:'Lehtikasa-arkeologia', s:['syksy'], w:'kuiva', k:'Kerää eri puiden lehtiä, järjestä värin tai muodon mukaan. Lehtikasaan hyppääminen vain siellä, missä ei ole kiviä.'},
+ {n:'Hiljainen hippa', s:['talvi','kevät','syksy'], w:'kaikki', k:'Kiinniotettu jähmettyy ja vapautuu, kun joku kuiskaa hänelle sanan.'},
+ {n:'Pihabingo', s:['talvi','kevät','syksy'], w:'kaikki', k:'Ruudukossa asioita: lintu, punainen auto, kävy, jalanjälki. Täytä rivi välitunnin aikana.'},
+ {n:'Polttopallo pehmopallolla', s:['kevät','syksy'], w:'kuiva', k:'Vain pehmeä pallo ja osumat polvien alapuolelle. Poltetut pääsevät takaisin kopista.'}
+];
+const INDOOR = [
+ ['Piirrä jatkokuva', 'Yksi aloittaa kuvan, seuraava jatkaa 30 sekuntia ja peittää osan – lopuksi paljastus.'],
+ ['Lautapelinurkka', 'Lyhyet pelit (muistipeli, Uno, shakki). Pelit takaisin laatikkoon kellon soidessa.'],
+ ['Tanssitauko', 'Yksi biisi ja liikkeet näytöltä tai oppilaan johdolla.'],
+ ['Muistipeli luokassa', 'Kaksi poistuu, muut vaihtavat kolme asiaa paikkaa. Mitä muuttui?'],
+ ['Hiljainen lukunurkka', 'Tyynyt ja sarjakuvat. Ei pakollista lukemista – rauhoittumispaikka.']
+];
+const RECESS_CHECK = [
+ 'Heijastinliivi ja puhelin mukaan, vihellin taskuun.',
+ 'Tiedä koulun sopimat rajat, vaaranpaikat ja liukkaat kohdat.',
+ 'Kierrä alue – ole siellä, missä leikit ovat vilkkaimmillaan, ja katso myös piilopaikat.',
+ 'Yksinään olevaan oppilaaseen: “Haluatko tulla mukaan? Etsitäänkö leikki?”',
+ 'Riita: erota osapuolet, kuuntele molemmat, sovi jatko välitunnin jälkeen tarvittaessa.',
+ 'Tapaturma: ensiapu, ilmoitus luokanopettajalle ja huoltajalle koulun ohjeen mukaan.'
+];
+
+const SITUATIONS = [
+ {id:'riita', e:'🌩️', t:'Riita välitunnilla', now:['Erota osapuolet rauhallisesti ja varmista, ettei kukaan ole loukkaantunut.','Anna kummallekin hetki rauhoittua ennen selvittelyä.'], say:['Kerro sinä ensin, mitä tapahtui. Sitten kuuntelen toista.','Mitä sinä toivoisit nyt tapahtuvan?'], avoid:['Syyllisen etsimistä koko luokan edessä.','Pakotettua ”sano anteeksi” ilman, että asia on käsitelty.'], after:['Sopikaa, miten huomenna toimitaan. Seuraa, pitääkö sopimus.','Toistuva riita samojen oppilaiden kesken: kasvatuskeskustelu ja tieto huoltajille.'], src:'Restoratiivinen sovittelu (esim. VERSO-vertaissovittelu); perusopetuslaki 35 a §.'},
+ {id:'kiusaus', e:'🛡️', t:'Epäilet kiusaamista', now:['Ota epäily aina vakavasti, vaikka kohde vähättelisi.','Turvaa kohde: hänen ei tarvitse olla samassa tilassa kiusaajaksi epäillyn kanssa.'], say:['Kiitos, että kerroit. Sinun ei tarvitse selvittää tätä yksin.','Meillä ei kiusata. Kerro, mitä näit.'], avoid:['Kohteen ja kiusaajan yhteistä ”sovittelua” heti alkuun – valta-asetelma ei ole tasainen.','Lupausta, ettei kenellekään kerrota.'], after:['Vie asia koulun kiusaamisen vastaiseen malliin (esim. KiVa-tiimi).','Ilmoita kohteen ja tekijäksi epäillyn huoltajille.','Seurantakeskustelu 1–2 viikon kuluttua.'], law:'Perusopetuslaki 29 §: häirinnästä, kiusaamisesta, syrjinnästä ja väkivallasta ilmoitetaan molempien osapuolten huoltajille.', src:'KiVa Koulu -ohjelma (Turun yliopisto) – meta-analyyseissa yksi tehokkaimmista kiusaamisen ehkäisyohjelmista, vaikutus vahvin alakoulussa.'},
+ {id:'levoton', e:'🌀', t:'Levoton oppilas tunnilla', now:['Mene lähelle ja anna tehtävä, ei moitetta: ”Jaa nämä paperit.”','Tarjoa liikettä: vie viesti, hae välineet, seisomapöytä.'], say:['Mitä sinun pitää tehdä nyt? Näytä minulle ensimmäinen kohta.','Teet nyt kolme tehtävää, sitten saat liikkua minuutin.'], avoid:['Pitkää julkista huomautusta – se antaa näyttämön.','Välitunnin viemistä rangaistuksena; liikunta auttaa keskittymään.'], after:['Etsi toistuvan levottomuuden kuvio: kellonaika, aine, tehtävätyyppi.','Ryhmäkohtainen tuki ensin: rakenne, tauot, eriyttäminen. Konsultoi erityisopettajaa.'], src:'Oppimisen tuki 1.8.2025; ProKoulu/CICO (Karhu 2018).'},
+ {id:'kieltaytyy', e:'🙅', t:'Oppilas kieltäytyy tehtävästä', now:['Älä mene valtataisteluun koko luokan edessä.','Pilko tehtävä: ”Tee vain ensimmäinen rivi.”'], say:['Mikä tässä tuntuu vaikealta?','Haluatko tehdä tämän kirjoittamalla vai piirtämällä?'], avoid:['Uhkailua, jota et aio toteuttaa.','Oletusta laiskuudesta – usein taustalla on osaamisen aukko tai pelko epäonnistua.'], after:['Kahdenkeskinen hetki myöhemmin: mikä auttaisi ensi kerralla?','Toistuessa: tuen tarpeen arviointi ja yhteys huoltajaan.'], src:'Flow-kanava: liian vaikea tehtävä tuottaa ahdistusta ja välttelyä (Csikszentmihalyi).'},
+ {id:'itku', e:'💧', t:'Itkevä tai ahdistunut oppilas', now:['Rauhallinen ääni ja tila: ”Tule tänne käytävään hetkeksi.”','Hengitä yhdessä: neljällä sisään, neljällä ulos.'], say:['Olen tässä. Sinun ei tarvitse kertoa heti mitään.','Haluatko, että soitan kotiin vai jäädäänkö hetkeksi tähän?'], avoid:['Vähättelyä: ”Ei tuo ole mitään.”','Kyselytulvaa heti alkuun.'], after:['Tieto huoltajalle ja tarvittaessa kouluterveydenhoitajalle tai kuraattorille.','Jos herää huoli lapsen turvallisuudesta, tee lastensuojeluilmoitus viipymättä – velvollisuus on henkilökohtainen.'], law:'Lastensuojelulaki 25 §: opetustoimen työntekijällä on velvollisuus ilmoittaa salassapitosäännösten estämättä, jos hän on huolissaan lapsen hyvinvoinnista.'},
+ {id:'loukkaava', e:'🗯️', t:'Kiroilu tai loukkaava puhe', now:['Pysäytä heti ja neutraalisti: ”Tuo sana loukkaa. Meillä ei puhuta niin.”','Jos puhe kohdistui toiseen, käänny ensin kohteen puoleen.'], say:['Mitä halusit sanoa? Sano se toisin.','Tiedätkö, mitä tuo sana tarkoittaa?'], avoid:['Sanan toistamista tai selittämistä luokan edessä.','Ohittamista – hiljaisuus viestii hyväksyntää.'], after:['Kasvatuskeskustelu, jos toistuu tai kohdistuu henkilöön.','Syrjivä tai seksuaalinen häirintä: ilmoitus huoltajille kuten kiusaamisessa.'], law:'Perusopetuslaki 29 § ja 35 a §.'},
+ {id:'yksin', e:'🫥', t:'Oppilas jää usein ulkopuolelle', now:['Järjestä ryhmät itse, älä anna oppilaiden valita pareja julkisesti.','Anna oppilaalle tehtävä, jossa hän on tarpeellinen (välineistä vastaava).'], say:['Kenen kanssa sinulla on ollut kivaa?','Haluaisitko välitunnilla kokeilla tätä leikkiä? Kysyn pari muuta mukaan.'], avoid:['Julkista ”kuka ottaa hänet ryhmäänsä?” -kysymystä.'], after:['Tieto huoltajalle ja tarvittaessa kuraattorille.','Ryhmäyttävät leikit koko luokalle säännöllisesti.'], src:'Sosiaalisten suhteiden merkitys koulussa viihtymiselle; KiVa-ohjelman sivustakatsoja-ajattelu.'},
+ {id:'puhelin', e:'📱', t:'Puhelin esillä tunnilla', now:['Muistuta järjestyssäännöstä lyhyesti.','Jos käyttö jatkuu: ota laite haltuun ja kerro, milloin sen saa takaisin.'], say:['Puhelin parkkiin. Saat sen takaisin tunnin lopussa.'], avoid:['Laitteen sisällön katsomista – haltuunotto ei anna oikeutta selata puhelinta.'], after:['Kirjaa ja ilmoita huoltajalle koulun ohjeen mukaan.'], law:'Perusopetuslaki 1.8.2025: mobiililaitteiden käyttö oppitunneilla on kielletty (poikkeuksena oppiminen opettajan luvalla, terveydelliset syyt ja oppimisen tuki). Haltuunotto 36 d §.'},
+ {id:'tuki', e:'🧩', t:'Oppilas ei pysy mukana', now:['Ryhmäkohtainen tuki ensin: selkeä ohje, malli, välivaiheet, lisäaika.','Pienryhmä tunnin sisällä: sinä tai erityisopettaja.'], say:['Näytän ensimmäisen esimerkin. Tee sinä seuraava, niin katson.'], avoid:['Odottamista, että ongelma korjautuu itsestään.'], after:['Kirjaa havainnot ja keskustele erityisopettajan kanssa.','Jos ryhmässä annettu tuki ei riitä: oppilaskohtaiset tukitoimet koulun prosessin mukaan.'], law:'Oppimisen tuki 1.8.2025: ryhmäkohtainen tuki ilman hallinnollisia päätöksiä; oppilaskohtaiset tukitoimet, kun ryhmän tuki ei riitä.'},
+ {id:'huoltaja', e:'🤝', t:'Hankala huoltajakeskustelu', now:['Aloita yhteisestä tavoitteesta: lapsen hyvä koulupäivä.','Kerro havainnot, älä tulkintoja: mitä tapahtui, milloin, kuinka usein.'], say:['Mitä te olette huomanneet kotona?','Mikä teidän mielestänne auttaisi?'], avoid:['Sähköpostiväittelyä – ehdota tapaamista tai puhelua.','Muiden oppilaiden asioiden kertomista.'], after:['Kirjaa sovitut asiat ja seuranta-aika.','Pyydä rehtori tai kuraattori mukaan, jos keskustelu kiristyy.']}
+];
+const DEV = [
+ {h:'7–9-vuotiaat', l:['Tarvitsevat ennustettavuutta: sama päivän rakenne, kuvallinen ohjelma ja siirtymien ennakointi.','Itsesäätely kehittyy vielä: aikuisen rauhallisuus ”lainataan”. Ensin rauhoittuminen, sitten puhe.','Konkreettinen ja toiminnallinen oppiminen toimii: välineet, liike, kokeilu.','Reiluus on tärkeää: säännöt samat kaikille ja seuraukset ennalta tiedossa.']},
+ {h:'10–12-vuotiaat (esiteinit)', l:['Kaverisuhteet ja asema ryhmässä alkavat painaa enemmän kuin aikuisen hyväksyntä. Korjaa kahden kesken.','Murrosiän muutokset voivat alkaa – vaihtelu on suurta ja normaalia.','Halu vaikuttaa kasvaa: anna valintoja ja vastuuta (luokan tehtävät, aiheen valinta).','Huumori toimii, ivallisuus ei. Nolaaminen muistetaan pitkään.','Unentarve on edelleen suuri; väsymys näkyy usein ärtyisyytenä.']}
+];
+const FLOW_TIPS = [
+ 'Kirjoita tunnin tavoite yhdellä lauseella taululle ennen kuin aloitat. Selkeä tavoite on flow’n ensimmäinen ehto.',
+ 'Tarjoa sama tehtävä kahdella tasolla – oppilas valitsee. Valinta lisää hallinnan tunnetta.',
+ 'Pidä ensimmäinen työjakso lyhyenä (5–8 min) ja anna palaute heti sen jälkeen.',
+ 'Ohjeet näkyviin luokkanäytölle: vähemmän toistoa sinulle, vähemmän keskeytyksiä oppilaille.',
+ 'Jos luokka hälisee, katso flow-kanavaa: onko tehtävä liian helppo vai liian vaikea?',
+ 'Siirtymä samalla merkillä joka kerta säästää minuutteja ja rauhoittaa.',
+ 'Huomaa toivottu käytös ääneen ja täsmällisesti: ”Huomasin, että aloititte heti.”',
+ 'Suojele omaa keskittymistäsi: yksi suunnittelutehtävä kerrallaan, sähköpostit sovittuun aikaan.',
+ 'Avoin tehtävä (”montako tapaa?”) antaa jokaiselle sopivan haasteen ilman erillistä eriyttämistä.',
+ 'Taukojumppa ennen pitkää istumista auttaa enemmän kuin jälkeen.',
+ 'Liian vaikea tehtävä? Näytä ensimmäinen kohta mallina – haaste laskee kanavaan.',
+ 'Liian helppo? Lisää aikaraja tai rajoite – haaste nousee kanavaan.',
+ 'Lopeta tunti onnistumiseen: viimeinen tehtävä, jonka kaikki saavat tehtyä.',
+ 'Palaute on nopeinta, kun tehtävä näyttää sen itse: toimiva silta, oikea summa, valmis kartta.'
+];
+const TOWNS = [
+ ['Alavus',62.586,23.617],['Espoo',60.206,24.656],['Hamina',60.570,27.198],['Helsinki',60.170,24.938],['Hyvinkää',60.631,24.860],['Hämeenlinna',60.996,24.464],['Iisalmi',63.558,27.191],['Ilmajoki',62.732,22.576],['Imatra',61.172,28.753],['Inari (Ivalo)',68.658,27.540],['Joensuu',62.601,29.764],['Jyväskylä',62.243,25.747],['Järvenpää',60.474,25.090],['Kajaani',64.227,27.729],['Kangasala',61.464,24.065],['Kaskinen',62.384,21.224],['Kauhava',63.102,23.063],['Kemi',65.736,24.564],['Kemijärvi',66.713,27.431],['Kerava',60.403,25.105],['Kokkola',63.839,23.131],['Kotka',60.466,26.946],['Kouvola',60.868,26.704],['Kristiinankaupunki',62.274,21.377],['Kuopio',62.892,27.677],['Kurikka',62.617,22.400],['Kuusamo',65.967,29.183],['Lahti',60.983,25.661],['Lappajärvi',63.217,23.633],['Lappeenranta',61.059,28.189],['Lapua',62.969,23.008],['Lohja',60.249,24.065],['Maarianhamina',60.097,19.935],['Mikkeli',61.689,27.272],['Nokia',61.478,23.509],['Oulu',65.012,25.465],['Pietarsaari',63.675,22.703],['Pori',61.485,21.797],['Porvoo',60.392,25.665],['Raahe',64.685,24.479],['Rauma',61.127,21.511],['Riihimäki',60.739,24.773],['Rovaniemi',66.504,25.729],['Salo',60.383,23.133],['Savonlinna',61.869,28.879],['Seinäjoki',62.790,22.840],['Sodankylä',67.417,26.589],['Tampere',61.498,23.761],['Tornio',65.848,24.147],['Turku',60.452,22.267],['Vaasa',63.095,21.617],['Vantaa',60.293,25.038],['Ähtäri',62.554,24.067]
+];
+
+/* ===== Luokanopettajan apuri: sovelluslogiikka ===== */
+const APP = {
+  id:'luokanopettajanapuri',
+  storeKey:'luokanopettajanapuri.v1.asetukset',
+  defaults:{grade:'3-4', classSize:20, town:'', breaks:['09:45','11:30','13:15'], sound:true, dispDark:false, noiseSens:5, autoStart:true},
+  validate(s){
+    if(!['1-2','3-4','5-6'].includes(s.grade)) s.grade = '3-4';
+    s.classSize = Math.max(2, Math.min(60, Number(s.classSize) || 20));
+    s.breaks = (Array.isArray(s.breaks) ? s.breaks : []).filter(x => /^\d{1,2}:\d{2}$/.test(x)).slice(0, 5);
+    if(!s.breaks.length) s.breaks = ['09:45','11:30','13:15'];
+    if(s.town === 'gps' || (s.town && !TOWNS.some(t => t[0] === s.town))) s.town = '';
+  },
+  tabs:[{id:'tanaan'},{id:'ideat'},{id:'tyokalut'},{id:'valitunti'},{id:'oppilas'},{id:'tyorauha'},{id:'flow'},{id:'lahteet'}],
+  onTab(id){ if(id === 'valitunti' && S.town && !wx.hours.length && !wx.busy) wxLoad(); },
+  init(){
+    initGrade(); renderToday(); initIdeas(); initTools(); initRecess(); initPupil(); initCalm(); initFlowView();
+  },
+  searchItems(){
+    const out = [];
+    IDEAS.forEach(it => out.push({t:it.n, s:'Ideapankki · ' + AINEET[it.a] + ' · ' + it.g[0] + '–' + it.g[1] + '. lk', k:it.k.map(x => x[0]).join(' ') + ' ' + it.tv + ' ' + (it.v || ''), go:() => openIdea(it.id)}));
+    BREAKS.forEach((b, i) => out.push({t:b.n, s:'Taukojumppa', k:b.k.join(' ') + ' taukoliikunta aivotauko', go:() => { goTo('tyokalut', '#breaksCard'); }}));
+    ROUTINES.forEach(r => out.push({t:r.n, s:'Rutiini luokkanäytölle', k:r.steps.map(s => s.t).join(' ') + ' siirtymä', go:() => Display.open({title:r.n, steps:r.steps, showList:true})}));
+    SITUATIONS.forEach(c => out.push({t:c.t, s:'Oppilaan puolella', k:[].concat(c.now || [], c.say || [], c.after || [], [c.law || '']).join(' '), go:() => goTo('oppilas', '#sit-' + c.id)}));
+    LAW_STEPS.forEach((s, i) => out.push({t:s.name, s:'Työrauha ja laki · ' + s.basis, k:s.body.join(' ') + ' kurinpito ' + s.lvl, go:() => goTo('tyorauha', '#law-' + i)}));
+    RECESS.forEach(r => out.push({t:r.n, s:'Välituntileikki · ' + r.s.join(', '), k:r.k, go:() => goTo('valitunti', '#recessList')}));
+    out.push({t:'Ajastin', s:'Luokan työkalut', k:'kello aika ajastin timer', go:() => goTo('tyokalut', '#timerCard')});
+    out.push({t:'Ryhmänjako', s:'Luokan työkalut', k:'ryhmät parit jako arvonta', go:() => goTo('tyokalut', '#groupsCard')});
+    out.push({t:'Arpakone', s:'Luokan työkalut', k:'arvonta vuoro numero', go:() => goTo('tyokalut', '#pickCard')});
+    out.push({t:'Äänivalo', s:'Luokan työkalut', k:'melu ääni hiljaisuus mikrofoni', go:() => goTo('tyokalut', '#noiseCard')});
+    out.push({t:'Flow-kanava', s:'Oma flow', k:'flow keskittyminen haaste taito eriyttäminen', go:() => goTo('flow')});
+    out.push({t:'Oppimisen tuki 2025', s:'Oppilaan puolella', k:TUKI_2025.join(' ') + ' tukiopetus erityisopettaja', go:() => goTo('oppilas', '#tukiCard')});
+    out.push({t:'Välitunnin sää', s:'Välitunti ja sää', k:'sää pakkanen sade liukkaus vaatetus', go:() => goTo('valitunti')});
+    return out;
+  }
+};
+
+/* ---------- Luokka-aste ---------- */
+function gradeRange(){ return {'1-2':[1,2], '3-4':[3,4], '5-6':[5,6]}[S.grade]; }
+function fitsGrade(it, r){ r = r || gradeRange(); return it.g[0] <= r[1] && it.g[1] >= r[0]; }
+function initGrade(){
+  $$('[data-grade]').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.dataset.grade === S.grade));
+    b.onclick = () => { setS('grade', b.dataset.grade); $$('[data-grade]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.grade === S.grade))); renderToday(); syncIdeaGrade(); renderIdeas(); };
+  });
+}
+
+/* ---------- Tänään ---------- */
+function renderToday(){
+  $('#flowTip').textContent = dailyPick(FLOW_TIPS);
+  const pool = IDEAS.filter(it => fitsGrade(it));
+  const it = pool[(dayIndex() * 7) % pool.length];
+  $('#todayIdea').innerHTML = '<button class="item" data-idea="' + it.id + '"><div class="meta"><span class="chip">' + esc(AINEET[it.a]) + '</span><span class="chip n">' + it.m + ' min</span></div><h3>' + esc(it.n) + '</h3><p>' + esc(it.k[0][0]) + '</p></button>';
+  const b = BREAKS[dayIndex() % BREAKS.length];
+  $('#todayBreak').textContent = b.n + ' (' + b.m + ' min)';
+  $('#todayBreakGo').onclick = () => Display.open({title:'Taukojumppa: ' + b.n, steps:b.k.map(t => ({t, min:Math.max(1, Math.round(b.m / b.k.length))})), showList:true});
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-idea]'); if(b){ e.preventDefault(); openIdea(b.dataset.idea); } });
+
+/* ---------- Ideapankki ---------- */
+const IF = {a:'', g:null, m:0, tag:'', q:''};
+function syncIdeaGrade(){ IF.g = gradeRange(); $$('[data-ig]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ig === S.grade))); }
+function initIdeas(){
+  $('#iAine').innerHTML = '<option value="">Kaikki aineet</option>' + Object.keys(AINEET).filter(k => IDEAS.some(i => i.a === k)).map(k => '<option value="' + k + '">' + esc(AINEET[k]) + '</option>').join('');
+  $('#iTag').innerHTML = '<option value="">Kaikki työtavat</option>' + Object.keys(TAGS).map(k => '<option value="' + k + '">' + esc(TAGS[k]) + '</option>').join('');
+  $('#iAine').onchange = () => { IF.a = $('#iAine').value; renderIdeas(); };
+  $('#iTag').onchange = () => { IF.tag = $('#iTag').value; renderIdeas(); };
+  $('#iKesto').onchange = () => { IF.m = Number($('#iKesto').value); renderIdeas(); };
+  $$('[data-ig]').forEach(b => b.onclick = () => {
+    if(b.dataset.ig === 'all'){ IF.g = null; $$('[data-ig]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
+    else { IF.g = {'1-2':[1,2], '3-4':[3,4], '5-6':[5,6]}[b.dataset.ig]; $$('[data-ig]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); }
+    renderIdeas();
+  });
+  syncIdeaGrade(); renderIdeas();
+}
+function renderIdeas(){
+  const list = IDEAS.filter(it => (!IF.a || it.a === IF.a) && (!IF.g || fitsGrade(it, IF.g)) && (!IF.m || it.m <= IF.m) && (!IF.tag || it.tags.includes(IF.tag)));
+  $('#iCount').textContent = list.length + ' / ' + IDEAS.length + ' ideaa';
+  $('#iList').innerHTML = list.map(it => '<button class="item" data-idea="' + it.id + '"><div class="meta"><span class="chip">' + esc(AINEET[it.a]) + '</span><span class="chip n">' + it.g[0] + '–' + it.g[1] + '. lk</span><span class="chip n">' + it.m + ' min</span>' + it.tags.map(t => '<span class="chip g">' + esc(TAGS[t]) + '</span>').join('') + '</div><h3>' + esc(it.n) + '</h3><p>' + esc(it.k[0][0]) + '</p></button>').join('') || '<p class="muted">Ei ideoita näillä rajauksilla.</p>';
+}
+function openIdea(id){
+  const it = IDEAS.find(x => x.id === id); if(!it) return;
+  const total = it.k.reduce((a, x) => a + (x[1] || 0), 0);
+  Sheet.open({
+    title:it.n,
+    chips:'<span class="chip">' + esc(AINEET[it.a]) + '</span><span class="chip n">' + it.g[0] + '–' + it.g[1] + '. lk</span><span class="chip n">noin ' + it.m + ' min</span>',
+    html:'<p><b>Tarvikkeet:</b> ' + esc(it.tv) + '</p>'
+      + '<h3>Kulku</h3><ol>' + it.k.map(x => '<li>' + esc(x[0]) + (x[1] ? ' <span class="muted">(' + x[1] + ' min)</span>' : '') + '</li>').join('') + '</ol>'
+      + (total ? '<p class="src">Vaiheiden kesto yhteensä ' + total + ' min.</p>' : '')
+      + '<h3>Flow-säätö</h3><div class="tip"><b>Kevennä:</b> ' + esc(it.lo) + '</div><div class="tip y"><b>Kiristä:</b> ' + esc(it.hi) + '</div>'
+      + (it.v ? '<div class="tip t"><b>Vinkki:</b> ' + esc(it.v) + '</div>' : '')
+      + '<h3>Laaja-alainen osaaminen</h3><p>' + it.L.map(l => '<span class="chip p">' + l + '</span> ' + esc(LAAJA[l])).join('<br>') + '</p>'
+      + '<p class="src">Laaja-alaisen osaamisen alueet L1–L7: Perusopetuksen opetussuunnitelman perusteet 2014. Tarkista oppiaineen tavoitteet oman koulusi opetussuunnitelmasta.</p>',
+    display:() => ({title:it.n, steps:it.k.map(x => ({t:x[0], min:x[1] || 0})), showList:true})
+  });
+}
+
+/* ---------- Työkalut ---------- */
+function initTools(){
+  mountTimer($('#timerBox'), {presets:[1,2,3,5,10,15,20], label:''});
+  $('#freeGo').onclick = () => {
+    const txt = $('#freeTxt').value.trim(), min = Math.max(0, Number($('#freeMin').value) || 0);
+    const lines = txt.split('\n').map(s => s.trim()).filter(Boolean);
+    if(!lines.length){ toast('Kirjoita ensin teksti tai tehtävän vaiheet.'); return; }
+    if(lines.length === 1) Display.open({title:'Tehtävä', text:lines[0], steps:[], min:min || 0, timer:min > 0});
+    else Display.open({title:'Tehtävä', steps:lines.map(t => ({t, min:min || 0})), showList:true, timer:min > 0});
+  };
+  Tools.groups($('#groupsBox'));
+  Tools.picker($('#pickBox'));
+  Tools.noise($('#noiseBox'));
+  $('#breaksList').innerHTML = BREAKS.map((b, i) => '<button class="item" data-brk="' + i + '"><h3>' + esc(b.n) + ' <span class="chip n">' + b.m + ' min</span></h3><p>' + esc(b.k.join(' ')) + '</p></button>').join('');
+  $('#breaksList').onclick = e => { const b = e.target.closest('[data-brk]'); if(!b) return; const x = BREAKS[Number(b.dataset.brk)]; Display.open({title:'Taukojumppa: ' + x.n, steps:x.k.map(t => ({t, min:Math.max(1, Math.round(x.m / x.k.length))})), showList:true}); };
+  $('#breakRandom').onclick = () => { const x = BREAKS[rndInt(BREAKS.length)]; Display.open({title:'Taukojumppa: ' + x.n, steps:x.k.map(t => ({t, min:Math.max(1, Math.round(x.m / x.k.length))})), showList:true}); };
+  $('#signalList').innerHTML = '<dl class="kv">' + SIGNALS.map(s => '<dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd>').join('') + '</dl>';
+  $('#routineList').innerHTML = ROUTINES.map((r, i) => '<button class="btn" data-rt="' + i + '">⛶ ' + esc(r.n) + '</button>').join(' ');
+  $('#routineList').onclick = e => { const b = e.target.closest('[data-rt]'); if(!b) return; const r = ROUTINES[Number(b.dataset.rt)]; Display.open({title:r.n, steps:r.steps, showList:true}); };
+}
+
+/* ---------- Välitunti ja sää ---------- */
+const FMI_URL = 'https://opendata.fmi.fi/wfs', FMI_NS = 'http://xml.fmi.fi/schema/wfs/2.0';
+const WX_PARAMS = 'Temperature,FeelsLike,WindSpeedMS,Precipitation1h,PoP';
+const wx = {hours:[], busy:false, err:'', at:null, manual:false, gps:null};
+function seasonNow(){ const m = new Date().getMonth(); return m === 11 || m <= 2 ? 'talvi' : m <= 4 ? 'kevät' : m <= 7 ? 'kesä' : 'syksy'; }
+function schoolDay(){ const n = new Date(), d = new Date(n.getFullYear(), n.getMonth(), n.getDate()); if(n.getHours() >= 15) d.setDate(d.getDate() + 1); while(d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); return d; }
+function dayWord(d){ const t = new Date(); const t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate()); const diff = Math.round((d - t0) / 864e5); return diff === 0 ? 'Tänään' : diff === 1 ? 'Huomenna' : ['Sunnuntaina','Maanantaina','Tiistaina','Keskiviikkona','Torstaina','Perjantaina','Lauantaina'][d.getDay()]; }
+function townCoords(){
+  if(S.town === 'gps') return wx.gps;
+  const t = TOWNS.find(x => x[0] === S.town); return t ? {lat:t[1], lon:t[2], name:t[0]} : null;
+}
+function windChill(T, W){ const v = W * 3.6; if(T > 10 || v < 4.8) return T; return 13.12 + 0.6215 * T - 11.37 * Math.pow(v, 0.16) + 0.3965 * T * Math.pow(v, 0.16); }
+async function wxFetch(c, day){
+  const st = new Date(day); st.setHours(7, 0, 0, 0); const en = new Date(day); en.setHours(16, 0, 0, 0);
+  const now = new Date(), hn = new Date(Math.floor(now.getTime() / 36e5) * 36e5); const start = st < hn ? hn : st;
+  const iso = d => d.toISOString().slice(0, 19) + 'Z';
+  const url = FMI_URL + '?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi::forecast::edited::weather::scandinavia::point::simple'
+    + '&latlon=' + c.lat.toFixed(3) + ',' + c.lon.toFixed(3) + '&timestep=60&starttime=' + iso(start) + '&endtime=' + iso(en) + '&parameters=' + WX_PARAMS;
+  const ctl = ('AbortController' in window) ? new AbortController() : null, tmr = setTimeout(() => { if(ctl) ctl.abort(); }, 10000);
+  try{
+    const res = await fetch(url, {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', signal:ctl ? ctl.signal : undefined});
+    if(!res.ok) throw new Error('palvelin vastasi ' + res.status);
+    const doc = new DOMParser().parseFromString(await res.text(), 'application/xml');
+    if(doc.getElementsByTagName('parsererror').length) throw new Error('vastaus ei ollut luettavissa');
+    const map = new Map();
+    for(const el of Array.from(doc.getElementsByTagNameNS(FMI_NS, 'BsWfsElement'))){
+      const g = n => { const x = el.getElementsByTagNameNS(FMI_NS, n)[0]; return x ? x.textContent.trim() : ''; };
+      const t = Date.parse(g('Time')), p = g('ParameterName'), v = parseFloat(g('ParameterValue'));
+      if(!Number.isFinite(t) || !p) continue;
+      if(!map.has(t)) map.set(t, {t:new Date(t)});
+      map.get(t)[p] = Number.isFinite(v) ? v : null;
+    }
+    const hours = Array.from(map.values()).sort((a, b) => a.t - b.t).filter(h => h.Temperature != null).map(h => { const W = h.WindSpeedMS == null ? 0 : h.WindSpeedMS; return {t:h.t, T:h.Temperature, F:h.FeelsLike == null ? windChill(h.Temperature, W) : h.FeelsLike, W, P:h.Precipitation1h == null ? 0 : h.Precipitation1h, PoP:h.PoP == null ? 0 : h.PoP}; });
+    if(!hours.length) throw new Error('ennusteessa ei ollut tunteja');
+    return hours;
+  } finally { clearTimeout(tmr); }
+}
+async function wxLoad(){
+  const c = townCoords();
+  if(!c){ wx.hours = []; wx.err = ''; renderWx(); return; }
+  wx.busy = true; wx.err = ''; wx.manual = false; renderWx();
+  try{ wx.hours = await wxFetch(c, schoolDay()); wx.at = new Date(); }
+  catch(e){ wx.hours = []; wx.err = (e && e.name === 'AbortError') ? 'haku aikakatkaistiin' : (e && e.message) || 'tuntematon virhe'; }
+  wx.busy = false; renderWx();
+}
+function hourAt(t){ let best = wx.hours[0]; for(const h of wx.hours){ if(h.t <= t) best = h; else break; } return best; }
+function adviceFor(h){
+  const F = h.F, out = [];
+  let dress = F >= 15 ? 'Kevyet ulkovaatteet' : F >= 5 ? 'Välikausivaatteet' : F >= -5 ? 'Välikausi- tai talvivaatteet, pipo ja käsineet' : F >= -15 ? 'Talvivaatteet, kauluri ja lämpimät käsineet' : 'Pakkasvarustus';
+  const rain = h.P >= 0.1, snow = rain && h.T <= 0.5, sleet = rain && h.T > 0.5 && h.T < 2;
+  if(rain && !snow) out.push(['Kurahousut ja sadetakki', 'b']);
+  if(snow) out.push(['Lumisadetta', 'b']);
+  if(sleet || (h.T > -2.5 && h.T < 1.5 && (rain || h.PoP >= 50))) out.push(['Liukkausriski: kävely, ei juoksua jäisillä kohdilla', 'y']);
+  if(h.W >= 8) out.push(['Tuulista: suojaisa leikkipaikka', 'y']);
+  if(h.W >= 14) out.push(['Kova tuuli: puiden alta pois', 'r']);
+  if(F <= -15) out.push(['Tarkista koulun pakkasraja', 'r']);
+  return {dress, flags:out};
+}
+function renderWx(){
+  const box = $('#wxOut'), c = townCoords(), day = schoolDay();
+  $('#wxDay').textContent = dayWord(day) + ' ' + day.getDate() + '.' + (day.getMonth() + 1) + '.';
+  if(!c){ box.innerHTML = '<p class="muted">Valitse paikkakunta, niin sovellus hakee välituntien sääennusteen Ilmatieteen laitokselta.</p>'; renderRecess(null); return; }
+  if(wx.busy){ box.innerHTML = '<p class="muted">Haetaan ennustetta…</p>'; return; }
+  if(wx.err && !wx.manual){ box.innerHTML = '<div class="tip r"><b>Säätä ei saatu</b> (' + esc(wx.err) + '). Valitse sää käsin alta.</div>'; $('#wxManual').open = true; renderRecess(null); return; }
+  if(!wx.hours.length){ box.innerHTML = '<p class="muted">Ei ennustetta.</p>'; return; }
+  const rows = S.breaks.map(b => {
+    const t = new Date(day); const [hh, mm] = b.split(':').map(Number); t.setHours(hh, mm, 0, 0);
+    const h = hourAt(t), a = adviceFor(h);
+    return '<div class="wxrow"><div class="h">' + hh + '.' + String(mm).padStart(2, '0') + '</div><div class="d"><b>' + esc(a.dress) + '</b><div class="meta">' + a.flags.map(f => '<span class="chip ' + f[1] + '">' + esc(f[0]) + '</span>').join('') + '</div><span class="muted">tuntuu kuin ' + fi(h.F, 0) + ' °C · tuuli ' + fi(h.W, 0) + ' m/s' + (h.P >= 0.1 ? ' · sade ' + fi(h.P, 1) + ' mm/h' : h.PoP >= 40 ? ' · sateen todennäköisyys ' + Math.round(h.PoP) + ' %' : '') + '</span></div><div class="t">' + (h.T > 0 ? '+' : '') + fi(h.T, 0) + '°</div></div>';
+  });
+  box.innerHTML = '<div class="wx">' + rows.join('') + '</div><p class="src">' + (wx.manual ? 'Sää valittu käsin.' : 'Lähde: Ilmatieteen laitos, avoin data (CC BY 4.0), haettu ' + wx.at.getHours() + '.' + String(wx.at.getMinutes()).padStart(2, '0') + '. Pyynnössä vain paikkakunnan koordinaatit.') + ' Vaatetusohje on sovelluksen nyrkkisääntö “tuntuu kuin” -lämpötilan mukaan; pakkasrajat päättää kunta tai koulu.</p>';
+  const mid = new Date(day); mid.setHours(11, 0, 0, 0); renderRecess(hourAt(mid));
+}
+function renderRecess(h){
+  const season = seasonNow(), s = season === 'kesä' ? 'kevät' : season;
+  const wet = h ? h.P >= 0.1 && h.T > 0.5 : false, snowy = h ? h.T <= 0 : season === 'talvi';
+  let list = RECESS.filter(r => r.s.includes(s));
+  list = list.filter(r => r.w === 'kaikki' || (r.w === 'lumi' && snowy) || (r.w === 'märkä' && wet) || (r.w === 'kuiva' && !wet && !snowy));
+  $('#recessList').innerHTML = list.map(r => '<div class="item"><h3>' + esc(r.n) + '</h3><p>' + esc(r.k) + '</p></div>').join('') || '<p class="muted">Ei ehdotuksia tälle säälle.</p>';
+  $('#recessNote').textContent = 'Ehdotukset: ' + season + (h ? (snowy ? ', pakkasta tai nollan tuntumassa' : wet ? ', sateista' : ', poutaa') : '') + '.';
+}
+function initRecess(){
+  const sel = $('#wxTown');
+  sel.innerHTML = '<option value="">Valitse paikkakunta…</option><option value="gps">📍 Oma sijainti (pyöristetty noin 5 km:n tarkkuuteen)</option>' + TOWNS.map(t => '<option>' + esc(t[0]) + '</option>').join('');
+  sel.value = S.town === 'gps' ? '' : S.town;
+  sel.onchange = () => {
+    if(sel.value === 'gps'){
+      if(!navigator.geolocation){ toast('Sijaintia ei saatu tällä laitteella.'); sel.value = ''; return; }
+      navigator.geolocation.getCurrentPosition(p => { wx.gps = {lat:Math.round(p.coords.latitude * 20) / 20, lon:Math.round(p.coords.longitude * 20) / 20, name:'oma sijainti'}; S.town = 'gps'; wxLoad(); }, () => { toast('Sijaintilupaa ei annettu.'); sel.value = ''; }, {maximumAge:3600000, timeout:10000});
+      return;
+    }
+    setS('town', sel.value); wxLoad();
+  };
+  const bx = $('#wxBreaks');
+  const drawBreaks = () => { bx.innerHTML = S.breaks.map((b, i) => '<div><label class="f" for="br' + i + '">Välitunti ' + (i + 1) + '</label><input type="time" id="br' + i + '" value="' + (b.length === 4 ? '0' + b : b) + '"></div>').join(''); };
+  drawBreaks();
+  bx.addEventListener('change', () => { const v = $$('input[type=time]', bx).map(i => i.value).filter(Boolean); if(v.length){ setS('breaks', v); renderWx(); } });
+  $('#wxAdd').onclick = () => { if(S.breaks.length >= 5) return; setS('breaks', S.breaks.concat(['14:00'])); drawBreaks(); renderWx(); };
+  $('#wxDel').onclick = () => { if(S.breaks.length <= 1) return; setS('breaks', S.breaks.slice(0, -1)); drawBreaks(); renderWx(); };
+  $('#wxReload').onclick = () => wxLoad();
+  $('#wxManGo').onclick = () => {
+    const T = Number($('#wxT').value), W = Number($('#wxW').value), sd = $('#wxS').value, day = schoolDay();
+    wx.hours = []; for(let hr = 7; hr <= 16; hr++){ const t = new Date(day); t.setHours(hr, 0, 0, 0); wx.hours.push({t, T, F:windChill(T, W), W, P:sd === 'ei' ? 0 : 0.8, PoP:sd === 'ei' ? 10 : 90}); }
+    wx.manual = true; wx.err = ''; renderWx();
+  };
+  $('#indoorList').innerHTML = '<dl class="kv">' + INDOOR.map(s => '<dt>' + esc(s[0]) + '</dt><dd>' + esc(s[1]) + '</dd>').join('') + '</dl>';
+  $('#recessCheck').innerHTML = ul(RECESS_CHECK.map(esc));
+  renderWx();
+  if(S.town && S.town !== 'gps') wxLoad();
+}
+
+/* ---------- Oppilaan puolella ja työrauha ---------- */
+function initPupil(){
+  renderSituations($('#sitList'), SITUATIONS);
+  $('#tukiBox').innerHTML = ul(TUKI_2025.map(esc));
+  $('#devBox').innerHTML = DEV.map(d => '<h4>' + esc(d.h) + '</h4>' + ul(d.l.map(esc))).join('');
+}
+function initCalm(){
+  renderLaw($('#lawBox'), '<div class="card notice"><h3>Ensin suhde, sitten seuraus</h3><ul><li>Hyvä opettaja–oppilassuhde on tutkitusti yhteydessä oppilaiden sitoutumiseen koulutyöhön. Tervehdi ovella, käytä nimeä, huomaa onnistumiset.</li><li>Ennakoi: rutiinit ja siirtymämerkit (Luokan työkalut) poistavat suuren osan häiriöistä.</li><li>Korjaa yksityisesti ja lyhyesti. Kehu julkisesti, ohjaa kahden kesken.</li><li>5.–6.-luokkalaisilla asema kaveriporukassa painaa: anna mahdollisuus ”pelastaa kasvot” – kaksi vaihtoehtoa ja hetki aikaa.</li></ul><p class="src">Tausta: Roorda ym. 2011 (meta-analyysi opettaja–oppilassuhteesta); ProKoulu-malli; Okonofua, Paunesku & Walton 2016 (empaattinen kurinpito).</p></div>');
+}
+function initFlowView(){
+  Tools.flow($('#flowBox'), {who:'oppilaat'});
+  $('#flowCond').innerHTML = flowConditionsHtml();
+}
+
+/* ===== Yhteinen runko (sama Luokanopettajan ja Aineenopettajan apurissa) =====
+   Ei oppilastietoja, ei evästeitä. Tallennus vain, jos käyttäjä kytkee "Muista valintani" päälle,
+   ja silloinkin vain APP.defaults-kohdassa luetellut asetukset tälle laitteelle. */
+'use strict';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function rndInt(n){
+  if(n <= 1) return 0;
+  if(window.crypto && crypto.getRandomValues){
+    const lim = Math.floor(4294967296 / n) * n, a = new Uint32Array(1);
+    do{ crypto.getRandomValues(a); } while(a[0] >= lim);
+    return a[0] % n;
+  }
+  return Math.floor(Math.random() * n);
+}
+function shuffle(arr){ const a = arr.slice(); for(let i = a.length - 1; i > 0; i--){ const j = rndInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function fi(x, dec){ const d = dec == null ? 1 : dec; const r = Math.round(x * Math.pow(10, d)) / Math.pow(10, d); return r.toLocaleString('fi-FI', {maximumFractionDigits:d}); }
+function dayIndex(){ const d = new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5); }
+function dailyPick(arr, salt){ return arr[(dayIndex() + (salt || 0)) % arr.length]; }
+function mmss(sec){ sec = Math.max(0, Math.ceil(sec)); const m = Math.floor(sec / 60), s = sec % 60; return m + ':' + String(s).padStart(2, '0'); }
+function clockAdd(hhmm, min){ const [h, m] = String(hhmm || '08:00').split(':').map(Number); const t = (h || 0) * 60 + (m || 0) + min; const hh = Math.floor(((t % 1440) + 1440) % 1440 / 60), mm = ((t % 60) + 60) % 60; return hh + '.' + String(mm).padStart(2, '0'); }
+
+let toastTimer;
+function toast(msg, ms){
+  const t = $('#toast'); if(!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms || 3500);
+}
+
+/* ---------- Asetukset ---------- */
+const S = Object.assign({}, APP.defaults);
+let remember = false;
+(function loadSettings(){
+  try{
+    const raw = localStorage.getItem(APP.storeKey);
+    if(!raw) return;
+    const o = JSON.parse(raw);
+    if(!o || typeof o !== 'object') return;
+    remember = true;
+    for(const k of Object.keys(APP.defaults)){
+      if(!(k in o)) continue;
+      const v = o[k], d = APP.defaults[k];
+      if(Array.isArray(d) ? Array.isArray(v) : typeof v === typeof d) S[k] = v;
+    }
+    if(APP.validate) APP.validate(S);
+  }catch(e){ remember = false; }
+})();
+function saveS(){ if(!remember) return; try{ localStorage.setItem(APP.storeKey, JSON.stringify(S)); }catch(e){} }
+function setS(k, v){ S[k] = v; saveS(); }
+function setRemember(on){
+  remember = !!on;
+  if(remember) saveS(); else { try{ localStorage.removeItem(APP.storeKey); }catch(e){} }
+  const r = $('#remember'); if(r) r.checked = remember;
+}
+
+/* ---------- Välilehdet ---------- */
+function showTab(id, opt){
+  if(!$('#v-' + id)) id = APP.tabs[0].id;
+  $$('nav.tabs .tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === id)));
+  $$('section.view').forEach(v => v.classList.toggle('active', v.id === 'v-' + id));
+  try{ history.replaceState(null, '', '#' + id); }catch(e){}
+  if(!(opt && opt.keepScroll)) window.scrollTo(0, 0);
+  const b = $('nav.tabs .tab[data-tab="' + id + '"]'); if(b && b.scrollIntoView) b.scrollIntoView({block:'nearest', inline:'center'});
+  if(APP.onTab) APP.onTab(id);
+}
+function goTo(tab, sel){
+  showTab(tab, {keepScroll:!!sel});
+  if(sel){ const el = $(sel); if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); if(el.tagName === 'DETAILS') el.open = true; } }
+}
+
+/* ---------- Ääni ---------- */
+const Sound = {
+  ctx:null,
+  unlock(){ try{ if(!this.ctx){ const AC = window.AudioContext || window.webkitAudioContext; if(AC) this.ctx = new AC(); } if(this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }catch(e){} },
+  beep(f, d, at){
+    if(!this.ctx) return;
+    const t0 = this.ctx.currentTime + (at || 0), o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(this.ctx.destination);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+    o.start(t0); o.stop(t0 + d + 0.05);
+  },
+  end(){ if(S.sound === false) return; this.beep(880, .25, 0); this.beep(880, .25, .35); this.beep(1175, .5, .7); if(navigator.vibrate) navigator.vibrate([200, 100, 200]); },
+  soft(){ if(S.sound === false) return; this.beep(660, .18, 0); }
+};
+
+/* ---------- Ajastin (yksi yhteinen tila, monta näkymää) ---------- */
+const Timer = {
+  total:300, left:300, running:false, endAt:0, label:'', done:false, subs:new Set(), _t:0,
+  set(sec, label){ clearTimeout(this._t); this.total = this.left = Math.max(1, Math.round(sec)); this.running = false; this.done = false; if(label != null) this.label = label; this.emit(); },
+  start(){ Sound.unlock(); if(this.left <= 0) this.left = this.total; this.endAt = Date.now() + this.left * 1000; this.running = true; this.done = false; this.tick(); },
+  pause(){ if(!this.running) return; clearTimeout(this._t); this.left = Math.max(0, (this.endAt - Date.now()) / 1000); this.running = false; this.emit(); },
+  toggle(){ this.running ? this.pause() : this.start(); },
+  add(sec){
+    if(this.running){ this.endAt += sec * 1000; this.total = Math.max(1, this.total + sec); this.left = Math.max(0, (this.endAt - Date.now()) / 1000); }
+    else { this.left = Math.max(1, this.left + sec); this.total = Math.max(this.left, this.total + sec); }
+    this.done = false; this.emit();
+  },
+  reset(){ clearTimeout(this._t); this.left = this.total; this.running = false; this.done = false; this.emit(); },
+  tick(){
+    clearTimeout(this._t);
+    if(!this.running) return;
+    this.left = Math.max(0, (this.endAt - Date.now()) / 1000);
+    if(this.left <= 0){ this.running = false; this.done = true; this.left = 0; this.emit(); Sound.end(); return; }
+    this.emit(); this._t = setTimeout(() => this.tick(), 250);
+  },
+  emit(){ this.subs.forEach(f => { try{ f(this); }catch(e){} }); }
+};
+document.addEventListener('visibilitychange', () => { if(!document.hidden && Timer.running) Timer.tick(); });
+const RING_C = 2 * Math.PI * 54;
+function ringSvg(){ return '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(127,127,127,.22)" stroke-width="10"/><circle class="arc" cx="60" cy="60" r="54" fill="none" stroke="var(--green)" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + RING_C.toFixed(2) + '" stroke-dashoffset="0"/></svg>'; }
+function mountTimer(el, opt){
+  opt = opt || {};
+  el.classList.add('timer');
+  el.innerHTML = '<div class="ringbox">' + ringSvg() + '<div class="mid"><div class="time" aria-live="off">5:00</div><div class="lbl"></div></div></div>'
+    + (opt.noControls ? '' : '<div class="row" style="justify-content:center"><button class="btn small" data-a="m">−1 min</button><button class="btn primary" data-a="go">▶ Käynnistä</button><button class="btn small" data-a="p">+1 min</button><button class="btn small ghost" data-a="r">↺ Alusta</button></div>')
+    + (opt.presets ? '<div class="presets">' + opt.presets.map(m => '<button class="pill" data-min="' + m + '">' + m + ' min</button>').join('') + '</div>' : '');
+  const arc = $('.arc', el), time = $('.time', el), lbl = $('.lbl', el), go = $('[data-a="go"]', el);
+  const draw = t => {
+    const frac = t.total ? t.left / t.total : 0;
+    arc.setAttribute('stroke-dashoffset', (RING_C * (1 - frac)).toFixed(2));
+    arc.setAttribute('stroke', frac < .15 ? 'var(--red)' : frac < .35 ? 'var(--sun)' : 'var(--green)');
+    time.textContent = t.done ? 'Valmis!' : mmss(t.left);
+    lbl.textContent = t.label || '';
+    el.classList.toggle('done', t.done);
+    if(go) go.textContent = t.running ? '⏸ Tauko' : (t.left < t.total && t.left > 0 ? '▶ Jatka' : '▶ Käynnistä');
+  };
+  Timer.subs.add(draw); draw(Timer);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.min){ Timer.set(Number(b.dataset.min) * 60, opt.label || ''); return; }
+    ({m:() => Timer.add(-60), p:() => Timer.add(60), go:() => Timer.toggle(), r:() => Timer.reset()}[b.dataset.a] || (() => {}))();
+  });
+}
+
+/* ---------- Luokkanäyttö ---------- */
+const Display = {
+  d:null, i:0, wake:null,
+  open(d){
+    this.d = Object.assign({title:'', steps:[], text:'', timer:true}, d);
+    this.i = 0;
+    const el = $('#disp');
+    el.classList.toggle('dark', S.dispDark === true);
+    el.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    const st = this.d.steps[0];
+    if(st && st.min && !Timer.running) Timer.set(st.min * 60, st.t);
+    else if(this.d.min && !Timer.running) Timer.set(this.d.min * 60, this.d.title);
+    this.render();
+    try{ if(el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(() => {}); }catch(e){}
+    this.lock();
+    setTimeout(() => { const b = $('#dNext'); if(b) b.focus(); }, 50);
+  },
+  async lock(){ try{ if('wakeLock' in navigator) this.wake = await navigator.wakeLock.request('screen'); }catch(e){ this.wake = null; } },
+  close(){
+    $('#disp').classList.remove('on'); document.body.style.overflow = '';
+    try{ if(document.fullscreenElement) document.exitFullscreen().catch(() => {}); }catch(e){}
+    try{ if(this.wake) this.wake.release(); }catch(e){} this.wake = null;
+  },
+  go(k){
+    if(!this.d) return; const n = this.d.steps.length; if(!n) return;
+    this.i = Math.max(0, Math.min(n - 1, this.i + k));
+    const st = this.d.steps[this.i];
+    if(st.min){ Timer.set(st.min * 60, st.t); if(S.autoStart !== false && k > 0) Timer.start(); }
+    Sound.soft(); this.render();
+  },
+  render(){
+    const d = this.d; if(!d) return;
+    const n = d.steps.length, st = d.steps[this.i], nx = d.steps[this.i + 1];
+    $('#dTitle').textContent = d.title || 'Luokkanäyttö';
+    $('#dCount').textContent = n ? (this.i + 1) + ' / ' + n : '';
+    const nowTxt = n ? st.t : (d.text || d.title || '');
+    $('#dNow').textContent = nowTxt; $('#dNow').classList.toggle('long', nowTxt.length > 60 && nowTxt.length <= 130); $('#dNow').classList.toggle('xlong', nowTxt.length > 130);
+    $('#dSmall').textContent = n ? (st.note || '') : (d.note || '');
+    $('#dNextTxt').textContent = nx ? 'Seuraavaksi: ' + nx.t : (n ? 'Viimeinen vaihe' : '');
+    const ol = $('#dList');
+    let a = 0, b = n;
+    if(n > 6){ a = Math.max(0, Math.min(this.i - 1, n - 5)); b = Math.min(n, a + 5); }
+    ol.start = a + 1;
+    ol.innerHTML = n > 1 && d.showList ? d.steps.slice(a, b).map((s, k) => { const j = a + k; return '<li class="' + (j < this.i ? 'done' : j === this.i ? 'cur' : '') + '">' + esc(s.t) + (s.min ? ' <small>(' + s.min + ' min)</small>' : '') + '</li>'; }).join('') + (b < n ? '<li style="list-style:none;opacity:.6">… ' + (n - b) + ' vaihetta lisää</li>' : '') : '';
+    $('#dProg i').style.width = n ? ((this.i + 1) / n * 100) + '%' : '0';
+    $('#dPrev').disabled = !n || this.i === 0; $('#dNext').disabled = !n || this.i >= n - 1;
+    $('#dTimerBox').classList.toggle('hidden', d.timer === false);
+  },
+  clock(){ const c = $('#dClock'); if(c){ const t = new Date(); c.textContent = t.getHours() + '.' + String(t.getMinutes()).padStart(2, '0'); } }
+};
+function initDisplay(){
+  mountTimer($('#dTimer'), {noControls:true});
+  $('#dPrev').onclick = () => Display.go(-1);
+  $('#dNext').onclick = () => Display.go(1);
+  $('#dPlay').onclick = () => Timer.toggle();
+  $('#dPlus').onclick = () => Timer.add(60);
+  $('#dTheme').onclick = () => { setS('dispDark', !S.dispDark); $('#disp').classList.toggle('dark', S.dispDark === true); };
+  $('#dExit').onclick = () => Display.close();
+  Timer.subs.add(t => { const b = $('#dPlay'); if(b) b.textContent = t.running ? '⏸ Tauko' : '▶ Aika'; });
+  document.addEventListener('keydown', e => {
+    if(!$('#disp').classList.contains('on')) return;
+    if(e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); Display.go(1); }
+    else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); Display.go(-1); }
+    else if(e.key === ' ' && e.target === document.body){ e.preventDefault(); Timer.toggle(); }
+    else if(e.key === 'Escape'){ Display.close(); }
+  });
+  document.addEventListener('fullscreenchange', () => { if(!document.fullscreenElement && $('#disp').classList.contains('on') && S.closeOnExitFs !== false){ /* jätetään näyttö auki: käyttäjä voi jatkaa ilman koko näyttöä */ } });
+  document.addEventListener('visibilitychange', () => { if(!document.hidden && $('#disp').classList.contains('on')) Display.lock(); });
+  Display.clock(); setInterval(() => Display.clock(), 15000);
+}
+
+/* ---------- Ikkuna (tiedot, reseptit, tunnit) ---------- */
+const Sheet = {
+  last:null,
+  open(o){
+    const dl = $('#sheet');
+    document.body.classList.remove('printing-sheet'); $('#printArea').innerHTML = '';
+    $('#shChips').innerHTML = o.chips || '';
+    $('#shTitle').textContent = o.title || '';
+    $('#shBody').innerHTML = o.html || '';
+    this.last = o;
+    const tools = $('#shTools');
+    tools.innerHTML = (o.display ? '<button class="btn top small" id="shDisp">⛶ Luokkanäyttöön</button>' : '') + '<button class="btn small" id="shPrint">🖨 Tulosta</button>' + (o.tools || '');
+    if(o.display) $('#shDisp').onclick = () => { const d = typeof o.display === 'function' ? o.display() : o.display; this.close(); Display.open(d); };
+    $('#shPrint').onclick = () => printSheet();
+    if(o.after) o.after($('#shBody'));
+    if(dl.showModal){ if(!dl.open) dl.showModal(); } else dl.setAttribute('open', '');
+    $('#shBody').scrollTop = 0; dl.scrollTop = 0;
+  },
+  close(){ const dl = $('#sheet'); if(dl.close) dl.close(); else dl.removeAttribute('open'); }
+};
+function printSheet(){
+  const pa = $('#printArea');
+  pa.innerHTML = '<h1>' + esc($('#shTitle').textContent) + '</h1><div class="meta">' + $('#shChips').innerHTML + '</div>' + $('#shBody').innerHTML;
+  $$('[id]', pa).forEach(e => e.removeAttribute('id'));
+  document.body.classList.add('printing-sheet');
+  const done = () => { document.body.classList.remove('printing-sheet'); pa.innerHTML = ''; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => window.print(), 50);
+}
+
+/* ---------- Haku: vain sovelluksen oma sisältö tällä laitteella ---------- */
+const Search = {
+  items:null,
+  build(){ this.items = APP.searchItems().map(it => Object.assign({}, it, {nt:norm(it.t), n:norm(it.t + ' ' + (it.s || '') + ' ' + (it.k || ''))})); },
+  run(q){
+    if(!this.items) this.build();
+    const toks = norm(q).split(/[^a-z0-9åäö]+/).filter(t => t.length > 1);
+    if(!toks.length) return [];
+    const out = [];
+    for(const it of this.items){
+      let sc = 0, ok = true;
+      for(const t of toks){
+        if(it.nt.startsWith(t)) sc += 6; else if(it.nt.includes(' ' + t)) sc += 5; else if(it.nt.includes(t)) sc += 4;
+        else if(it.n.includes(' ' + t)) sc += 2; else if(it.n.includes(t)) sc += 1; else { ok = false; break; }
+      }
+      if(ok) out.push([sc, it]);
+    }
+    return out.sort((a, b) => b[0] - a[0]).slice(0, 14).map(x => x[1]);
+  }
+};
+function initSearch(){
+  const inp = $('#hakuIn'), out = $('#hakuOut'); if(!inp) return;
+  let tm;
+  const draw = () => {
+    const q = inp.value.trim();
+    if(q.length < 2){ out.innerHTML = ''; return; }
+    const r = Search.run(q);
+    out.innerHTML = r.length ? r.map((it, i) => '<li><button class="hit" data-i="' + i + '"><b>' + esc(it.t) + '</b><span>' + esc(it.s || '') + '</span></button></li>').join('') : '<li class="muted">Ei osumia. Kokeile toista sanaa, esim. aineen tai aiheen nimeä.</li>';
+    out._r = r;
+  };
+  inp.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(draw, 120); });
+  out.addEventListener('click', e => { const b = e.target.closest('.hit'); if(!b) return; const it = out._r[Number(b.dataset.i)]; if(it && it.go) it.go(); });
+}
+
+/* ---------- Työkalut ---------- */
+const Tools = {
+  groups(el){
+    el.innerHTML = '<div class="fields f3"><div><label class="f" for="gN">Oppilaita (numerot 1–N)</label><input id="gN" type="number" min="2" max="60" inputmode="numeric"></div>'
+      + '<div><label class="f" for="gMode">Jako</label><select id="gMode"><option value="size">Ryhmän koko</option><option value="count">Ryhmien määrä</option></select></div>'
+      + '<div><label class="f" for="gK">Määrä</label><input id="gK" type="number" min="1" max="30" value="4" inputmode="numeric"></div></div>'
+      + '<label class="f mt" for="gOut">Poissa olevat numerot (esim. 3, 17)</label><input id="gOut" type="text" inputmode="numeric" autocomplete="off">'
+      + '<div class="row mt"><button class="btn primary" id="gGo">🎲 Jaa ryhmiin</button><button class="btn" id="gDisp">⛶ Näytä luokalle</button></div><div class="groups mt" id="gRes" aria-live="polite"></div>'
+      + '<p class="src">Ryhmät arvotaan numeroilla, ei nimillä. Mitään ei tallenneta. Arvonta käyttää laitteen satunnaislukugeneraattoria.</p>';
+    $('#gN', el).value = S.classSize || 20;
+    let last = [];
+    const make = () => {
+      const N = Math.max(2, Math.min(60, Number($('#gN', el).value) || 20));
+      setS('classSize', N);
+      const out = new Set(String($('#gOut', el).value).split(/[^0-9]+/).map(Number).filter(x => x >= 1 && x <= N));
+      const nums = shuffle(Array.from({length:N}, (_, i) => i + 1).filter(x => !out.has(x)));
+      const k = Math.max(1, Number($('#gK', el).value) || 4);
+      let g = $('#gMode', el).value === 'size' ? Math.max(1, Math.round(nums.length / k)) : Math.min(k, nums.length);
+      const res = Array.from({length:g}, () => []);
+      nums.forEach((x, i) => res[i % g].push(x));
+      res.forEach(r => r.sort((a, b) => a - b));
+      last = res;
+      $('#gRes', el).innerHTML = res.map((r, i) => '<div class="group"><b>Ryhmä ' + (i + 1) + '</b><div class="nums">' + r.join(' · ') + '</div></div>').join('');
+    };
+    $('#gGo', el).onclick = make;
+    $('#gDisp', el).onclick = () => { if(!last.length) make(); Display.open({title:'Ryhmät', steps:last.map((r, i) => ({t:'Ryhmä ' + (i + 1) + ':  ' + r.join(' · ')})), showList:true, timer:false}); };
+  },
+  picker(el){
+    el.innerHTML = '<div class="fields"><div><label class="f" for="pN">Numerot 1–N</label><input id="pN" type="number" min="2" max="60" inputmode="numeric"></div><div><label class="f" for="pRep">Toistot</label><select id="pRep"><option value="no">Ei toistoja, kunnes kaikki arvottu</option><option value="yes">Saa toistua</option></select></div></div>'
+      + '<div class="bignum mt" id="pBig" aria-live="polite">–</div><div class="row" style="justify-content:center"><button class="btn primary" id="pGo">🎲 Arvo</button><button class="btn" id="pReset">↺ Aloita alusta</button></div><p class="center muted" id="pLeft"></p>';
+    $('#pN', el).value = S.classSize || 20;
+    let pool = null;
+    const reset = () => { const N = Math.max(2, Math.min(60, Number($('#pN', el).value) || 20)); pool = Array.from({length:N}, (_, i) => i + 1); $('#pBig', el).textContent = '–'; $('#pLeft', el).textContent = 'Jäljellä ' + N; };
+    $('#pN', el).addEventListener('change', () => { setS('classSize', Number($('#pN', el).value) || 20); reset(); });
+    $('#pReset', el).onclick = reset;
+    $('#pGo', el).onclick = () => {
+      if(!pool) reset();
+      const N = Math.max(2, Number($('#pN', el).value) || 20);
+      if($('#pRep', el).value === 'yes'){ $('#pBig', el).textContent = rndInt(N) + 1; $('#pLeft', el).textContent = ''; return; }
+      if(!pool.length){ $('#pLeft', el).textContent = 'Kaikki arvottu – aloitetaan alusta.'; reset(); }
+      const x = pool.splice(rndInt(pool.length), 1)[0];
+      $('#pBig', el).textContent = x; $('#pLeft', el).textContent = 'Jäljellä ' + pool.length; Sound.unlock(); Sound.soft();
+    };
+  },
+  flow(el, ctx){
+    ctx = ctx || {};
+    el.innerHTML = '<div class="flowbox"><div id="fSvg"></div><div><label class="f" for="fH">Haaste: kuinka vaativa tehtävä on</label><input id="fH" type="range" min="1" max="10" value="6">'
+      + '<label class="f mt" for="fT">Taito: kuinka valmiita ' + esc(ctx.who || 'oppilaat') + ' ovat juuri nyt</label><input id="fT" type="range" min="1" max="10" value="5">'
+      + '<div class="zone mt" id="fZone"></div><div id="fTip"></div></div></div>'
+      + '<p class="src">Malli: Csikszentmihalyi (1990) ja Massimini & Carli (1988): flow syntyy, kun haaste ja taito ovat tasapainossa ja molemmat riittävän korkealla, tavoite on selvä ja palaute tulee heti.</p>';
+    const draw = () => {
+      const H = Number($('#fH', el).value), T = Number($('#fT', el).value), d = H - T;
+      let z, tip, col;
+      if(d >= 3){ z = 'Ahdistuksen puolella'; col = 'var(--red)'; tip = ctx.hard || ['Pilko tehtävä 2–3 välivaiheeseen ja näytä ensimmäinen mallina.', 'Anna tukilause tai valmis aloitus.', 'Lyhennä ensimmäistä työjaksoa ja anna palaute heti sen jälkeen.']; }
+      else if(d <= -3){ z = 'Tylsistymisen puolella'; col = 'var(--yellow)'; tip = ctx.easy || ['Lisää haastetta: aikaraja, rajoite tai avoin kysymys “montako tapaa löydät?”.', 'Anna valinta kahdesta vaikeustasosta.', 'Pyydä perustelemaan tai opettamaan toiselle.']; }
+      else if(H < 5 && T < 5){ z = 'Lämmittely – nosta molempia'; col = 'var(--muted)'; tip = ['Aloita helpolla onnistumisella ja nosta haastetta askel kerrallaan.', 'Kerro tavoite yhdellä lauseella näkyviin.']; }
+      else { z = 'Flow-kanavassa'; col = 'var(--green)'; tip = ['Suojele keskittymistä: ei keskeytyksiä, ohjeet valmiiksi näkyvissä.', 'Pidä palaute nopeana: tarkistuspiste tai mallivastaus.', 'Kun suoritus sujuu, nosta haastetta hieman – kanava liikkuu ylöspäin.']; }
+      $('#fZone', el).textContent = z; $('#fZone', el).style.color = col;
+      $('#fTip', el).innerHTML = '<ul>' + tip.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>';
+      const x = 20 + (T - 1) / 9 * 200, y = 220 - (H - 1) / 9 * 200;
+      $('#fSvg', el).innerHTML = '<svg viewBox="0 0 240 250" role="img" aria-label="Flow-kanava: haaste ' + H + ', taito ' + T + '">'
+        + '<polygon points="20,186 20,220 54,220 220,54 220,20 186,20" fill="#E2EEE4"/>'
+        + '<polygon points="20,20 186,20 20,186" fill="#F7DDD9"/><polygon points="54,220 220,220 220,54" fill="#F9EDC6"/>'
+        + '<line x1="20" y1="220" x2="220" y2="20" stroke="#2E6B45" stroke-dasharray="4 4"/>'
+        + '<text x="40" y="60" font-size="12" fill="#A2302A">ahdistus</text><text x="150" y="205" font-size="12" fill="#8A6A0C">tylsyys</text><text x="120" y="112" font-size="12" fill="#22533A" transform="rotate(-45 120 112)">flow</text>'
+        + '<line x1="20" y1="220" x2="225" y2="220" stroke="#5F584F"/><line x1="20" y1="220" x2="20" y2="15" stroke="#5F584F"/>'
+        + '<text x="120" y="242" font-size="12" text-anchor="middle" fill="#5F584F">taito →</text><text x="12" y="120" font-size="12" text-anchor="middle" fill="#5F584F" transform="rotate(-90 12 120)">haaste →</text>'
+        + '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="9" fill="' + col + '" stroke="#fff" stroke-width="3"/></svg>';
+    };
+    $('#fH', el).oninput = draw; $('#fT', el).oninput = draw; draw();
+  },
+  noise(el){
+    el.innerHTML = '<div class="lamp" id="nLamp">Pois</div><div class="meter"><i id="nBar"></i></div>'
+      + '<label class="f mt" for="nSens">Raja: mikä on “liian kovaa” (siirrä, kunnes tavallinen työpuhe pysyy vihreällä)</label><input id="nSens" type="range" min="1" max="10" value="5">'
+      + '<div class="row mt"><button class="btn primary" id="nGo">🎤 Käynnistä äänivalo</button><button class="btn" id="nDisp">⛶ Koko näyttö</button></div>'
+      + '<p class="src">Mikrofonin ääntä ei tallenneta eikä lähetetä minnekään: sovellus laskee vain voimakkuuden tällä laitteella ja vapauttaa mikrofonin, kun painat Pysäytä tai suljet sivun. Selain kysyy luvan. Lukema on suhteellinen, ei desibelimittari.</p>';
+    if(S.noiseSens) $('#nSens', el).value = S.noiseSens;
+    let stream = null, ctx = null, an = null, buf = null, raf = 0, smooth = 0;
+    const stop = () => { cancelAnimationFrame(raf); if(stream) stream.getTracks().forEach(t => t.stop()); stream = null; try{ if(ctx) ctx.close(); }catch(e){} ctx = null; $('#nGo', el).textContent = '🎤 Käynnistä äänivalo'; $('#nLamp', el).className = 'lamp'; $('#nLamp', el).textContent = 'Pois'; $('#nBar', el).style.width = '0'; };
+    const loop = () => {
+      an.getFloatTimeDomainData(buf);
+      let s = 0; for(let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+      const rms = Math.sqrt(s / buf.length), lvl = Math.max(0, Math.min(1, (20 * Math.log10(rms + 1e-8) + 60) / 50));
+      smooth = smooth * .85 + lvl * .15;
+      const sens = Number($('#nSens', el).value), lim = .35 + (sens - 1) / 9 * .5;
+      const cls = smooth > lim ? 'r' : smooth > lim - .12 ? 'y' : 'g';
+      const lamp = $('#nLamp', el); lamp.className = 'lamp ' + cls; lamp.textContent = cls === 'r' ? 'Liian kovaa' : cls === 'y' ? 'Hiljennä' : 'Hyvä';
+      $('#nBar', el).style.width = (smooth * 100).toFixed(0) + '%';
+      raf = requestAnimationFrame(loop);
+    };
+    $('#nSens', el).onchange = () => setS('noiseSens', Number($('#nSens', el).value));
+    $('#nGo', el).onclick = async () => {
+      if(stream){ stop(); return; }
+      if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast('Tämä selain ei salli mikrofonia tällä sivulla. Äänivalo vaatii https-osoitteen.'); return; }
+      try{
+        stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}});
+        const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC();
+        const src = ctx.createMediaStreamSource(stream); an = ctx.createAnalyser(); an.fftSize = 2048; buf = new Float32Array(an.fftSize); src.connect(an);
+        $('#nGo', el).textContent = '⏹ Pysäytä'; loop();
+      }catch(e){ stop(); toast('Mikrofonia ei saatu käyttöön (lupa evätty tai ei mikrofonia).'); }
+    };
+    $('#nDisp', el).onclick = () => { const l = $('#nLamp', el); if(l.requestFullscreen) l.requestFullscreen().catch(() => {}); };
+    window.addEventListener('pagehide', stop);
+  }
+};
+
+/* ---------- Käynnistys ---------- */
+function initCore(){
+  $$('nav.tabs .tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-go]');
+    if(a){ e.preventDefault(); goTo(a.dataset.go, a.dataset.sel); }
+  });
+  $('#shClose').onclick = () => Sheet.close();
+  $('#sheet').addEventListener('click', e => { if(e.target === $('#sheet')) Sheet.close(); });
+  const r = $('#remember');
+  if(r){ r.checked = remember; r.addEventListener('change', () => { setRemember(r.checked); toast(r.checked ? 'Valinnat muistetaan tällä laitteella.' : 'Tallennetut valinnat poistettu.'); }); }
+  const f = $('#forget'); if(f) f.onclick = () => { setRemember(false); toast('Tallennetut valinnat poistettu tältä laitteelta.'); };
+  const snd = $('#soundOn'); if(snd){ snd.checked = S.sound !== false; snd.onchange = () => setS('sound', snd.checked); }
+  initDisplay();
+  initSearch();
+  APP.init();
+  const h = (location.hash || '').replace('#', '');
+  showTab(APP.tabs.some(t => t.id === h) ? h : APP.tabs[0].id, {keepScroll:true});
+  (function(){
+    const host = location.hostname, web = location.protocol === 'https:' || host === 'localhost' || host === '127.0.0.1';
+    if(!web) return;
+    const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l);
+    if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+  })();
+}
+
+initCore();
+})();
+</script>
+</body>
+</html>
