@@ -1,0 +1,38 @@
+{
+  "id": "./",
+  "name": "Luokanopettajan apuri",
+  "short_name": "Luokka-apuri",
+  "description": "Luokanopettajan arjen apuri luokille 1–6: ideapankki, luokan työkalut, välitunnin sää, tilannekortit sekä työrauha ja laki. Toimii ilman verkkoa, ei käsittele oppilastietoja.",
+  "lang": "fi",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F2EA",
+  "theme_color": "#2F5F99",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
